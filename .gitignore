@@ -1,0 +1,23 @@
+# Dependencies & build outputs
+node_modules/
+.next/
+out/
+dist/
+build/
+
+# Excluded per user request
+dpanda-december-film/
+
+# Large archives (>100MB GitHub limit)
+*.zip
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
