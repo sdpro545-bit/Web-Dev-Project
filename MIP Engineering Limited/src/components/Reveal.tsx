@@ -10,7 +10,7 @@ interface RevealProps {
   className?: string;
 }
 
-export function Reveal({ children, delay = 0, y = 20, className = "" }: RevealProps) {
+export function Reveal({ children, delay = 0, y = 18, className = "" }: RevealProps) {
   const prefersReduced = useReducedMotion();
 
   if (prefersReduced) {
@@ -21,9 +21,9 @@ export function Reveal({ children, delay = 0, y = 20, className = "" }: RevealPr
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
-        duration: 0.6,
+        duration: 0.55,
         delay,
         ease: [0.16, 1, 0.3, 1],
       }}
@@ -50,7 +50,7 @@ export function LineReveal({
   className = "",
   lineClassName = "",
   delay = 0,
-  stagger = 0.11,
+  stagger = 0.1,
 }: LineRevealProps) {
   const prefersReduced = useReducedMotion();
 
@@ -69,21 +69,20 @@ export function LineReveal({
   return (
     <div className={className}>
       {lines.map((line, i) => (
-        <div key={i} className="overflow-hidden">
-          <motion.p
-            initial={{ opacity: 0, y: "100%" }}
-            whileInView={{ opacity: 1, y: "0%" }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{
-              duration: 0.62,
-              delay: delay + i * stagger,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className={lineClassName}
-          >
-            {line}
-          </motion.p>
-        </div>
+        <motion.p
+          key={i}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{
+            duration: 0.55,
+            delay: delay + i * stagger,
+            ease: [0.16, 1, 0.3, 1],
+          }}
+          className={lineClassName}
+        >
+          {line}
+        </motion.p>
       ))}
     </div>
   );
