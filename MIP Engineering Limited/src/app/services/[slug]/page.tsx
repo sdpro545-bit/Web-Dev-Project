@@ -6,6 +6,8 @@ import { ArrowLeft, CheckCircle2, ShieldCheck } from "lucide-react";
 import Header from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
+import { Reveal } from "@/components/Reveal";
+import { CountUp } from "@/components/CountUp";
 import { servicesData } from "@/data/services";
 
 interface ServiceDetailProps {
@@ -116,12 +118,13 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {service.howWeRun.map((step, idx) => (
-                  <div
+                  <Reveal
                     key={step.title}
+                    delay={idx * 0.05}
                     className="rounded-2xl bg-[#f6f4f1] border border-[#1c1b1d]/10 p-6"
                   >
                     <span className="font-condensed text-lg font-semibold text-[#e5232a]">
-                      0{idx + 1}
+                      <CountUp value={idx + 1} padZero durationMs={650} />
                     </span>
                     <h3 className="mt-2 font-display text-xl font-medium text-[#1c1b1d]">
                       {step.title}
@@ -129,7 +132,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
                     <p className="mt-2 text-sm text-[#555356] leading-relaxed">
                       {step.detail}
                     </p>
-                  </div>
+                  </Reveal>
                 ))}
               </div>
             </div>

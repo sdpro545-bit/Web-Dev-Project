@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import { siteData } from "@/data/site";
+import { Reveal } from "@/components/Reveal";
+import { CountUp } from "@/components/CountUp";
 
 export function BentoStats() {
   const hasQuote = Boolean(siteData.clientQuote.trim());
@@ -12,14 +14,14 @@ export function BentoStats() {
   return (
     <section className="py-20 md:py-28 bg-[#fbf3e6] text-[#1c1b1d]">
       <div className="site-container">
-        <div className="mb-12 max-w-2xl">
+        <Reveal className="mb-12 max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-3">
             Field Readiness
           </p>
           <h2 className="font-display text-3xl md:text-5xl font-medium tracking-tight leading-[1.08]">
             Structured execution across every phase of well delivery.
           </h2>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
           {/* Card 1: Large Left */}
@@ -64,7 +66,7 @@ export function BentoStats() {
             </span>
             <div>
               <p className="font-condensed text-5xl md:text-6xl font-semibold text-[#e5232a] tracking-tight">
-                8
+                <CountUp value={8} />
               </p>
               <p className="mt-2 font-display text-xl font-medium text-[#1c1b1d]">
                 Integrated Wellbore Disciplines
@@ -84,16 +86,16 @@ export function BentoStats() {
             className="md:col-span-5 rounded-2xl bg-[#f6f4f1] border border-[#1c1b1d]/10 p-8 flex flex-col justify-between min-h-[220px]"
           >
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#555356]">
-              Operating Base
+              Locations Served
             </span>
             <div>
               <p className="font-display text-2xl md:text-3xl font-medium text-[#1c1b1d]">
-                {hasRegions ? siteData.regionsServed : "Port Harcourt, Nigeria"}
+                {hasRegions ? siteData.regionsServed : "Worldwide"}
               </p>
               <p className="mt-2 text-sm text-[#555356]">
                 {hasYears
-                  ? `${siteData.yearsInOperation} supporting onshore and swamp operations.`
-                  : "Dedicated yard, workshop, and staging facilities serving Niger Delta operators."}
+                  ? `${siteData.yearsInOperation} supporting onshore and offshore operations worldwide.`
+                  : "Dedicated yard, workshop, and staging facilities supporting operators worldwide."}
               </p>
             </div>
           </motion.div>

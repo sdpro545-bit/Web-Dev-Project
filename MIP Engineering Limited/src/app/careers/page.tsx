@@ -3,11 +3,12 @@ import Image from "next/image";
 import Header from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CareersForm } from "@/components/CareersForm";
+import { PageReveal, Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Careers | MIP Engineering Limited",
   description:
-    "Build your engineering and field operations career with MIP Engineering Limited in Port Harcourt, Nigeria.",
+    "Build your engineering and field operations career with MIP Engineering Limited worldwide.",
 };
 
 export default function CareersPage() {
@@ -15,9 +16,10 @@ export default function CareersPage() {
     <>
       <Header />
       <main id="main-content" className="pt-28 md:pt-36 bg-[#fbf3e6] text-[#1c1b1d]">
+        <PageReveal>
         <section className="pb-16 md:pb-24">
           <div className="site-container">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
+            <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
               <div className="lg:col-span-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-3">
                   Careers
@@ -42,9 +44,9 @@ export default function CareersPage() {
                   />
                 </div>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="max-w-3xl rounded-3xl bg-white border border-[#1c1b1d]/10 p-8 md:p-10">
+            <Reveal delay={0.1} className="max-w-3xl rounded-3xl bg-white border border-[#1c1b1d]/10 p-8 md:p-10">
               <h2 className="font-display text-2xl md:text-3xl font-medium mb-2">
                 Submit your profile
               </h2>
@@ -52,9 +54,10 @@ export default function CareersPage() {
                 Share your field discipline, experience, and current certifications with our recruitment team.
               </p>
               <CareersForm />
-            </div>
+            </Reveal>
           </div>
         </section>
+        </PageReveal>
       </main>
       <Footer />
     </>

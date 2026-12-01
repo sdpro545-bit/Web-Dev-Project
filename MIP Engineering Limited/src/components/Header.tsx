@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
 import GlassNavPill from "./GlassNavPill";
 import MobileMenu from "./MobileMenu";
 import { siteData } from "@/data/site";
@@ -23,26 +22,26 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 h-[60px] lg:h-[68px] flex items-center transition-all duration-300 ${
+        className={`fixed top-0 inset-x-0 z-50 h-[64px] lg:h-[72px] flex items-center font-sans transition-all duration-300 ${
           scrolled
-            ? "bg-[#F6F4F1]/80 backdrop-blur-xl shadow-[0_1px_0_rgba(28,27,29,0.08)]"
+            ? "bg-[#F6F4F1]/85 backdrop-blur-xl shadow-[0_1px_0_rgba(28,27,29,0.08)]"
             : "bg-transparent"
         }`}
       >
-        <div className="site-container w-full flex items-center justify-between gap-4">
-          {/* Left Wordmark + Official MIP SVG */}
+        <div className="site-container w-full flex items-center justify-between gap-3">
+          {/* Left Full Brand Name + Official MIP SVG */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 group focus:outline-none"
+            className="flex items-center gap-2.5 group focus:outline-none shrink-0"
             aria-label="MIP Engineering Limited Home"
           >
             <img
               src="/brand/mip_logo.svg"
               alt="MIP Engineering Limited emblem"
-              className="h-[34px] lg:h-[42px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-[34px] lg:h-[40px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
-            <span className="font-display font-semibold text-base lg:text-lg tracking-tight text-[#1C1B1D]">
-              MIP Engineering
+            <span className="font-sans font-semibold text-sm sm:text-base lg:text-[17px] tracking-tight text-[#1C1B1D] leading-tight">
+              MIP Engineering Limited
             </span>
           </Link>
 
@@ -50,15 +49,17 @@ export default function Header() {
           <GlassNavPill />
 
           {/* Right Quiet Text Links (Desktop) */}
-          <div className="hidden lg:flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-5 shrink-0">
             {siteData.rightNavLinks.map((link) => {
               const active = pathname.startsWith(link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-[13px] font-medium transition-colors ${
-                    active ? "text-[#1C1B1D] font-semibold" : "text-[#555356] hover:text-[#1C1B1D]"
+                  className={`relative text-[13px] font-medium transition-colors duration-200 py-1 ${
+                    active
+                      ? "text-[#E5232A] font-semibold"
+                      : "text-[#555356] hover:text-[#E5232A]"
                   }`}
                 >
                   {link.label}
@@ -67,15 +68,29 @@ export default function Header() {
             })}
           </div>
 
-          {/* Mobile Menu Toggle */}
+          {/* Animated Hamburger Menu Toggle */}
           <button
             type="button"
-            onClick={() => setMobileOpen(true)}
-            aria-label="Open navigation menu"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
-            className="lg:hidden w-11 h-11 rounded-full bg-white/80 backdrop-blur-md border border-[#1C1B1D]/10 text-[#1C1B1D] flex items-center justify-center shadow-xs active:scale-95 transition-transform"
+            className="lg:hidden w-11 h-11 rounded-full bg-white/85 backdrop-blur-md border border-[#1C1B1D]/10 text-[#1C1B1D] flex flex-col items-center justify-center gap-[5px] shadow-xs active:scale-95 transition-all duration-200"
           >
-            <Menu size={20} strokeWidth={1.75} />
+            <span
+              className={`block h-[1.75px] w-5 bg-current rounded-full transition-all duration-300 ${
+                mobileOpen ? "translate-y-[6.75px] rotate-45 bg-[#E5232A]" : ""
+              }`}
+            />
+            <span
+              className={`block h-[1.75px] w-5 bg-current rounded-full transition-all duration-200 ${
+                mobileOpen ? "opacity-0 scale-x-0" : "opacity-100"
+              }`}
+            />
+            <span
+              className={`block h-[1.75px] w-5 bg-current rounded-full transition-all duration-300 ${
+                mobileOpen ? "-translate-y-[6.75px] -rotate-45 bg-[#E5232A]" : ""
+              }`}
+            />
           </button>
         </div>
       </header>

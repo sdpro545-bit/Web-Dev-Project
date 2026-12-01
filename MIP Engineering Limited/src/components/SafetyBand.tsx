@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ShieldCheck, ArrowRight } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 
 const pillars = ["Collaboration", "Inclusion", "Transparency"];
 
@@ -13,7 +14,7 @@ export function SafetyBand() {
 
       <div className="site-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6">
+          <Reveal className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-4">
               <ShieldCheck className="h-4 w-4" />
               <span>Health, Safety &amp; Environment</span>
@@ -47,9 +48,9 @@ export function SafetyBand() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-6">
+          <Reveal delay={0.12} className="lg:col-span-6">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10">
               <Image
                 src="/images/safety_band.webp"
@@ -60,7 +61,7 @@ export function SafetyBand() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1c1b1d]/70 via-transparent to-transparent" />
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

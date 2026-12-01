@@ -4,11 +4,11 @@ export const siteData = {
   tagline: "Engineering the link between the well and the result",
   address: "7 Nobel Drive, Port Harcourt, Rivers State, Nigeria",
   phone: "", // CLIENT FILL
-  email: "", // CLIENT FILL
+  email: "info@mipengineeringltd.com",
   howWeWorkVideoUrl: "", // CLIENT FILL
   howWeWorkVideoDuration: "", // CLIENT FILL
   yearsInOperation: "", // CLIENT FILL
-  regionsServed: "", // CLIENT FILL
+  regionsServed: "Worldwide",
   operatorsCount: "", // CLIENT FILL
   clientQuote: "", // CLIENT FILL
   clientQuoteAuthor: "", // CLIENT FILL

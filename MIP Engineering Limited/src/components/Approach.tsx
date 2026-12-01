@@ -3,6 +3,8 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { siteData } from "@/data/site";
+import { Reveal } from "@/components/Reveal";
+import { CountUp } from "@/components/CountUp";
 
 export function Approach() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -21,15 +23,17 @@ export function Approach() {
       <div className="site-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-3">
-              How We Work
-            </p>
-            <h2 className="font-display text-3xl md:text-5xl font-medium tracking-tight leading-[1.08]">
-              Four disciplined stages on every wellsite program.
-            </h2>
-            <p className="mt-5 text-base text-[#555356] leading-relaxed max-w-md">
-              We align engineering review, equipment preparation, field execution, and post-job reporting so operators get predictable well outcomes.
-            </p>
+            <Reveal>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-3">
+                How We Work
+              </p>
+              <h2 className="font-display text-3xl md:text-5xl font-medium tracking-tight leading-[1.08]">
+                Four disciplined stages on every wellsite program.
+              </h2>
+              <p className="mt-5 text-base text-[#555356] leading-relaxed max-w-md">
+                We align engineering review, equipment preparation, field execution, and post-job reporting so operators get predictable well outcomes.
+              </p>
+            </Reveal>
           </div>
 
           <div className="lg:col-span-7 relative pl-8 md:pl-12">
@@ -61,7 +65,7 @@ export function Approach() {
                   />
                   <div className="flex items-baseline gap-4 mb-2">
                     <span className="font-condensed text-lg font-semibold tracking-wider text-[#e5232a]">
-                      {item.number}
+                      <CountUp value={idx + 1} padZero durationMs={650} />
                     </span>
                     <h3 className="font-display text-2xl font-medium text-[#1c1b1d]">
                       {item.title}

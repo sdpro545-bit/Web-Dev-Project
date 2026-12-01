@@ -4,6 +4,8 @@ import { ShieldCheck } from "lucide-react";
 import Header from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CtaBand } from "@/components/CtaBand";
+import { PageReveal, Reveal } from "@/components/Reveal";
+import { CountUp } from "@/components/CountUp";
 
 export const metadata: Metadata = {
   title: "Safety | MIP Engineering Limited",
@@ -74,12 +76,13 @@ export default function SafetyPage() {
         <section className="py-16 md:py-24 bg-white border-y border-[#1c1b1d]/10">
           <div className="site-container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {safetySections.map((section, idx) => (
-              <div
+              <Reveal
                 key={section.title}
+                delay={idx * 0.05}
                 className="rounded-2xl bg-[#f6f4f1] border border-[#1c1b1d]/10 p-7"
               >
                 <span className="font-condensed text-lg font-semibold text-[#e5232a]">
-                  0{idx + 1}
+                  <CountUp value={idx + 1} padZero durationMs={650} />
                 </span>
                 <h2 className="mt-2 font-display text-2xl font-medium text-[#1c1b1d]">
                   {section.title}
@@ -87,7 +90,7 @@ export default function SafetyPage() {
                 <p className="mt-3 text-sm md:text-base text-[#555356] leading-relaxed">
                   {section.body}
                 </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </section>

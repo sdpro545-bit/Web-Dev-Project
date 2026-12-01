@@ -119,7 +119,7 @@ export default function Logo3DCard({ onOpenModal }: { onOpenModal: () => void })
       <button
         type="button"
         onClick={onOpenModal}
-        aria-label="Watch how we work"
+        aria-label="How we work"
         className="w-full text-left focus:outline-none"
       >
         <div
@@ -147,20 +147,12 @@ export default function Logo3DCard({ onOpenModal }: { onOpenModal: () => void })
             />
           )}
 
-          {/* Play Control Overlay */}
-          <span className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <span className="w-11 h-11 rounded-full bg-white/85 backdrop-blur-md shadow-md flex items-center justify-center text-[#1C1B1D] transition-transform duration-300 group-hover:scale-110">
-              <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true">
-                <path d="M1 1.5v13l11.5-6.5L1 1.5z" />
-              </svg>
-            </span>
-          </span>
         </div>
 
         <div className="pt-2.5 px-1 flex items-center justify-between text-xs font-medium text-[#1C1B1D]">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#E5232A]" />
-            Watch how we work
+            How we work
           </span>
           <span className="text-[11px] font-condensed uppercase tracking-wider text-[#555356]">
             Overview

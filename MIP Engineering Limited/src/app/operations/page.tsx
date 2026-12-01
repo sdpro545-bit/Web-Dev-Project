@@ -3,6 +3,7 @@ import Image from "next/image";
 import Header from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CtaBand } from "@/components/CtaBand";
+import { PageReveal, Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Operations | MIP Engineering Limited",
@@ -48,9 +49,10 @@ export default function OperationsPage() {
     <>
       <Header />
       <main id="main-content" className="pt-28 md:pt-36 bg-[#fbf3e6] text-[#1c1b1d]">
+        <PageReveal>
         <section className="pb-16 md:pb-24">
           <div className="site-container">
-            <div className="max-w-3xl mb-14">
+            <Reveal className="max-w-3xl mb-14">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-3">
                 Field Operations
               </p>
@@ -60,12 +62,13 @@ export default function OperationsPage() {
               <p className="mt-6 text-base md:text-lg text-[#555356] leading-relaxed">
                 Every mobilization begins with workshop inspection, pressure testing, and crew readiness verification in Port Harcourt before equipment travels to onshore or swamp locations.
               </p>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {operationGallery.map((item) => (
-                <article
+              {operationGallery.map((item, idx) => (
+                <Reveal
                   key={item.src}
+                  delay={idx * 0.05}
                   className="rounded-2xl overflow-hidden bg-white border border-[#1c1b1d]/10"
                 >
                   <div className="relative aspect-[4/3] w-full">
@@ -83,13 +86,14 @@ export default function OperationsPage() {
                     </h2>
                     <p className="mt-2 text-sm text-[#555356]">{item.caption}</p>
                   </div>
-                </article>
+                </Reveal>
               ))}
             </div>
           </div>
         </section>
 
         <CtaBand />
+        </PageReveal>
       </main>
       <Footer />
     </>

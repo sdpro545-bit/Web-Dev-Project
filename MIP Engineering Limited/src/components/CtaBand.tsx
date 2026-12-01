@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 
 export function CtaBand() {
   return (
     <section className="py-20 md:py-24 bg-[#fbf3e6] text-[#1c1b1d] border-t border-[#1c1b1d]/10">
       <div className="site-container">
-        <div className="rounded-3xl bg-white border border-[#1c1b1d]/10 p-8 md:p-14 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+        <Reveal className="rounded-3xl bg-white border border-[#1c1b1d]/10 p-8 md:p-14 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-3">
               Ready To Mobilize
@@ -33,7 +34,7 @@ export function CtaBand() {
               Explore services
             </Link>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

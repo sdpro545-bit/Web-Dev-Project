@@ -4,6 +4,8 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CtaBand } from "@/components/CtaBand";
+import { PageReveal, Reveal } from "@/components/Reveal";
+import { CountUp } from "@/components/CountUp";
 import { siteData } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -27,7 +29,7 @@ export default function AboutPage() {
                 Built in Port Harcourt to support dependable well operations.
               </h1>
               <p className="mt-6 text-base md:text-lg text-[#555356] leading-relaxed">
-                MIP Engineering Limited is an oilfield engineering and well intervention company serving operators across Nigeria. From our Port Harcourt base, our crews plan, mobilize, and execute drilling, completions, wireline, slickline, gyro survey, coiled tubing, pumping, and production support programs.
+                MIP Engineering Limited is an oilfield engineering and well intervention company serving operators worldwide. From our Port Harcourt base, our crews plan, mobilize, and execute drilling, completions, wireline, slickline, gyro survey, coiled tubing, pumping, and production support programs.
               </p>
             </div>
 
@@ -87,12 +89,13 @@ export default function AboutPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {siteData.values.map((val, idx) => (
-                <div
+                <Reveal
                   key={val.title}
+                  delay={idx * 0.05}
                   className="rounded-2xl bg-white border border-[#1c1b1d]/10 p-7"
                 >
                   <span className="font-condensed text-lg font-semibold text-[#e5232a]">
-                    0{idx + 1}
+                    <CountUp value={idx + 1} padZero durationMs={650} />
                   </span>
                   <h3 className="mt-2 font-display text-xl font-medium text-[#1c1b1d]">
                     {val.title}
@@ -100,7 +103,7 @@ export default function AboutPage() {
                   <p className="mt-3 text-sm text-[#555356] leading-relaxed">
                     {val.description}
                   </p>
-                </div>
+                </Reveal>
               ))}
             </div>
 

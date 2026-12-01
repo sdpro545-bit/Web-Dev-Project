@@ -13,7 +13,7 @@ const Logo3DCard = dynamic(() => import("./Logo3DCard"), {
       <div className="w-full aspect-[16/10] rounded-[16px] bg-[#FBF3E6] flex items-center justify-center">
         <img src="/brand/mip_logo.svg" alt="" className="h-16 w-auto object-contain" />
       </div>
-      <div className="pt-2.5 px-1 text-xs font-medium text-[#1C1B1D]">Watch how we work</div>
+      <div className="pt-2.5 px-1 text-xs font-medium text-[#1C1B1D]">How we work</div>
     </div>
   ),
 });
@@ -49,15 +49,20 @@ export default function Hero() {
             fetchPriority="high"
             className="w-full h-full object-cover object-center"
           />
+          {/* Subtle overall darkening veil for crisp contrast */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[#1C1B1D]/25"
+          />
           {/* Warm cream top sky blend for crisp two-tone headline legibility */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#FBF3E6]/96 via-[#FBF3E6]/55 to-transparent"
+            className="absolute inset-0 bg-gradient-to-b from-[#FBF3E6]/96 via-[#FBF3E6]/45 to-transparent"
           />
-          {/* Calm lower-left shadow veil for bottom-left copy legibility */}
+          {/* Strong lower-left shadow veil for bottom-left copy legibility */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-tr from-[#1C1B1D]/72 via-[#1C1B1D]/15 to-transparent"
+            className="absolute inset-0 bg-gradient-to-tr from-[#1C1B1D]/85 via-[#1C1B1D]/35 to-transparent"
           />
         </div>
 
@@ -89,7 +94,7 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
             className="mt-5 sm:mt-6 inline-block rounded-full bg-[#FBF3E6]/90 backdrop-blur-md border border-[#1C1B1D]/10 px-5 py-2.5 text-sm sm:text-base lg:text-lg text-[#1C1B1D] max-w-2xl mx-auto font-medium leading-relaxed shadow-sm"
           >
-            Practical engineering and dependable field teams for oil and gas operators across Nigeria.
+            Practical engineering and dependable field teams for oil and gas operators worldwide.
           </motion.p>
         </div>
 
@@ -111,16 +116,16 @@ export default function Hero() {
               MIP Engineering Limited plans, equips and runs field work from Port Harcourt, with safety checked at every step.
             </p>
 
-            <div className="flex flex-wrap items-center gap-5">
+            <div className="flex flex-wrap items-center gap-3.5">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center h-11 px-6 rounded-full bg-white hover:bg-[#FDE8E9] text-[#1C1B1D] font-semibold text-sm shadow-md transition-colors duration-200 active:scale-[0.98]"
+                className="inline-flex items-center justify-center h-11 px-6 rounded-full bg-white hover:bg-[#E5232A] hover:text-white text-[#1C1B1D] font-semibold text-sm shadow-md transition-all duration-200 active:scale-[0.98]"
               >
                 Contact us
               </Link>
               <Link
                 href="/services"
-                className="text-sm font-medium text-white hover:text-[#FDE8E9] underline underline-offset-4 transition-colors"
+                className="inline-flex items-center justify-center h-11 px-6 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/40 text-white font-semibold text-sm transition-all duration-200 active:scale-[0.98]"
               >
                 Our Services
               </Link>

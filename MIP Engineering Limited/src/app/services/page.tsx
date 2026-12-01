@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import ServiceCard from "@/components/ServiceCard";
 import { CtaBand } from "@/components/CtaBand";
+import { PageReveal, Reveal } from "@/components/Reveal";
 import { servicesData } from "@/data/services";
 
 export const metadata: Metadata = {
@@ -16,9 +17,10 @@ export default function ServicesPage() {
     <>
       <Header />
       <main id="main-content" className="pt-28 md:pt-36 bg-[#fbf3e6] text-[#1c1b1d]">
+        <PageReveal>
         <section className="pb-16 md:pb-24">
           <div className="site-container">
-            <div className="max-w-3xl mb-14">
+            <Reveal className="max-w-3xl mb-14">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-3">
                 Service Lines
               </p>
@@ -28,7 +30,7 @@ export default function ServicesPage() {
               <p className="mt-6 text-base md:text-lg text-[#555356] leading-relaxed">
                 From initial drilling support to well intervention, logging, and production maintenance, MIP Engineering Limited delivers coordinated field services backed by calibrated equipment and experienced crews.
               </p>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {servicesData.map((service, idx) => (
@@ -38,6 +40,7 @@ export default function ServicesPage() {
           </div>
         </section>
         <CtaBand />
+        </PageReveal>
       </main>
       <Footer />
     </>

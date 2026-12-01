@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import Header from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
+import { PageReveal, Reveal } from "@/components/Reveal";
 import { siteData } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -17,9 +18,10 @@ export default function ContactPage() {
     <>
       <Header />
       <main id="main-content" className="pt-28 md:pt-36 bg-[#fbf3e6] text-[#1c1b1d]">
+        <PageReveal>
         <section className="pb-20 md:pb-28">
           <div className="site-container">
-            <div className="max-w-3xl mb-12">
+            <Reveal className="max-w-3xl mb-12">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-3">
                 Contact Us
               </p>
@@ -27,16 +29,16 @@ export default function ContactPage() {
                 Tell us about your project
               </h1>
               <p className="mt-5 text-base md:text-lg text-[#555356] leading-relaxed">
-                Share your service requirements, schedule, and well location. Our Port Harcourt engineering desk responds promptly.
+                Share your service requirements, schedule, and well location. Our engineering desk responds promptly worldwide.
               </p>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-              <div className="lg:col-span-7 rounded-3xl bg-white border border-[#1c1b1d]/10 p-8 md:p-10">
+              <Reveal className="lg:col-span-7 rounded-3xl bg-white border border-[#1c1b1d]/10 p-8 md:p-10">
                 <ContactForm />
-              </div>
+              </Reveal>
 
-              <div className="lg:col-span-5 space-y-6">
+              <Reveal delay={0.1} className="lg:col-span-5 space-y-6">
                 <div className="rounded-3xl bg-[#1c1b1d] text-white p-8">
                   <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-3">
                     <MapPin className="h-4 w-4" />
@@ -52,7 +54,13 @@ export default function ContactPage() {
                     <p className="mt-3 text-sm text-white/80">{siteData.phone}</p>
                   )}
                   {siteData.email && (
-                    <p className="mt-1 text-sm text-white/80">{siteData.email}</p>
+                    <a
+                      href={`mailto:${siteData.email}`}
+                      className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-white hover:text-[#e5232a] transition-colors"
+                    >
+                      <Mail className="h-4 w-4 text-[#e5232a]" />
+                      <span>{siteData.email}</span>
+                    </a>
                   )}
                 </div>
 
@@ -82,10 +90,11 @@ export default function ContactPage() {
                     </a>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
+        </PageReveal>
       </main>
       <Footer />
     </>
