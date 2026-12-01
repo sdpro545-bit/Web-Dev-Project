@@ -106,8 +106,9 @@ export function FloatingCards() {
               stroke="#31378F"
               strokeWidth="2.5"
               strokeLinecap="round"
-              initial={{ pathLength: prefersReduced ? 1 : 0 }}
-              animate={{ pathLength: 1 }}
+              strokeDasharray="240"
+              initial={{ strokeDashoffset: prefersReduced ? 0 : 240 }}
+              animate={{ strokeDashoffset: 0 }}
               transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
             />
             <path
@@ -188,8 +189,9 @@ export function FloatingCards() {
               stroke="#17A058"
               strokeWidth="2.5"
               strokeLinecap="round"
-              initial={{ pathLength: prefersReduced ? 1 : 0 }}
-              animate={{ pathLength: 1 }}
+              strokeDasharray="240"
+              initial={{ strokeDashoffset: prefersReduced ? 0 : 240 }}
+              animate={{ strokeDashoffset: 0 }}
               transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}
             />
           </svg>
