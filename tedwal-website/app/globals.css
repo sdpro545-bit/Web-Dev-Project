@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --indigo-700: #31378F;
+  --indigo-900: #1B1F5C;
+  --indigo-100: #E8EAF8;
+  --green-500: #17A058;
+  --green-400: #3FCB7E;
+  --green-100: #DDF6E8;
+  --green-700: #0E7A42;
+  --ink: #0E1030;
+  --mist: #F4F6FB;
+  --white: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--mist);
+  color: var(--ink);
+  font-family: var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--green-500);
+  outline-offset: 2px;
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+}
+
+.cloud-drift {
+  animation: cloudDrift 60s ease-in-out infinite;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-drift,
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+.dark-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.globe-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(49, 55, 143, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(49, 55, 143, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
