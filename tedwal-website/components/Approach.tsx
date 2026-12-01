@@ -32,7 +32,7 @@ export function Approach() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <section className="bg-white py-20 lg:py-28">
+    <section className="bg-white py-14 lg:py-20">
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
         <div className="max-w-2xl">
           <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-green-700">

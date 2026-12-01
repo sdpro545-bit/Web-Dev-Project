@@ -22,7 +22,7 @@ export default function HomePage() {
     <>
       <Hero />
 
-      <div className="mt-10">
+      <div className="mt-5 sm:mt-6">
         <Marquee />
       </div>
 
@@ -30,7 +30,7 @@ export default function HomePage() {
 
       <BentoStats />
 
-      <section className="mx-auto max-w-[1380px] px-5 py-16 sm:px-8 lg:py-24">
+      <section className="mx-auto max-w-[1380px] px-5 py-12 sm:px-8 lg:py-16">
         <div className="max-w-2xl">
           <Reveal>
             <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-green-700">

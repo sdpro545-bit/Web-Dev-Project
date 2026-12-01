@@ -12,14 +12,14 @@ export function BentoStats() {
     SITE.stats;
 
   return (
-    <section className="mx-auto max-w-[1380px] px-5 pb-20 sm:px-8 lg:pb-28">
+    <section className="mx-auto max-w-[1380px] px-5 pb-12 sm:px-8 lg:pb-16">
       <div className="grid gap-5 md:grid-cols-3">
         {/* Card 1: Photo card with floating white box */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.08 }}
-          transition={{ duration: 0.55, ease: EASE }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.5, ease: EASE }}
           whileHover={{ y: -4 }}
           className="group relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[24px] bg-indigo-700 p-5 shadow-sm transition-shadow hover:shadow-xl"
         >
@@ -56,10 +56,10 @@ export function BentoStats() {
 
         {/* Card 2: Soft grey commitment card */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.08 }}
-          transition={{ duration: 0.55, delay: 0.08, ease: EASE }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.5, delay: 0.06, ease: EASE }}
           whileHover={{ y: -4 }}
           className="flex min-h-[340px] flex-col justify-between rounded-[24px] bg-[#F2F4F8] p-7 shadow-sm ring-1 ring-indigo-700/5 transition-shadow hover:shadow-lg"
         >
@@ -94,10 +94,10 @@ export function BentoStats() {
         {/* Column 3: Bright green top card + dark indigo bottom card */}
         <div className="flex flex-col gap-5">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.08 }}
-            transition={{ duration: 0.55, delay: 0.14, ease: EASE }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.5, delay: 0.12, ease: EASE }}
             whileHover={{ y: -4 }}
             className="flex flex-1 flex-col justify-between rounded-[24px] bg-green-400 p-7 text-indigo-900 shadow-sm transition-shadow hover:shadow-lg"
           >
@@ -127,10 +127,10 @@ export function BentoStats() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.08 }}
-            transition={{ duration: 0.55, delay: 0.2, ease: EASE }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.5, delay: 0.16, ease: EASE }}
             whileHover={{ y: -4 }}
             className="flex items-center justify-between rounded-[24px] bg-indigo-900 px-7 py-6 text-white shadow-sm transition-shadow hover:shadow-xl dark-grain"
           >
