@@ -65,7 +65,6 @@ export default function DescentStory() {
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white">
               Follow the well down
             </h2>
-            <p className="text-xs text-white/60 mt-2">Illustration, not to engineering scale.</p>
           </div>
 
           <div className="grid grid-cols-1 gap-4">
@@ -137,10 +136,6 @@ export default function DescentStory() {
                   />
                 ))}
               </div>
-
-              <span className="absolute bottom-3 right-4 text-[11px] text-white/55">
-                Illustration, not to engineering scale.
-              </span>
             </div>
           </div>
 
