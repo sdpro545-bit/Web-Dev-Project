@@ -22,8 +22,8 @@ export function Reveal({
     <motion.div
       initial={prefersReduced ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.55, delay, ease: EASE }}
+      viewport={{ once: true, amount: 0.06 }}
+      transition={{ duration: 0.5, delay, ease: EASE }}
       className={className}
     >
       {children}
@@ -47,12 +47,50 @@ export function TextReveal({
       <motion.div
         initial={prefersReduced ? false : { opacity: 0, y: "100%" }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.65, delay, ease: EASE }}
+        viewport={{ once: true, amount: 0.08 }}
+        transition={{ duration: 0.58, delay, ease: EASE }}
         className={className}
       >
         {children}
       </motion.div>
+    </div>
+  );
+}
+
+export function ParagraphReveal({
+  lines,
+  className = "",
+  lineClassName = "",
+  baseDelay = 0,
+  stagger = 0.12,
+}: {
+  lines: string[];
+  className?: string;
+  lineClassName?: string;
+  baseDelay?: number;
+  stagger?: number;
+}) {
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <div className={className}>
+      {lines.map((line, index) => (
+        <div key={index} className="overflow-hidden">
+          <motion.p
+            initial={prefersReduced ? false : { opacity: 0, y: "100%" }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{
+              duration: 0.55,
+              delay: baseDelay + index * stagger,
+              ease: EASE,
+            }}
+            className={lineClassName}
+          >
+            {line}
+          </motion.p>
+        </div>
+      ))}
     </div>
   );
 }
