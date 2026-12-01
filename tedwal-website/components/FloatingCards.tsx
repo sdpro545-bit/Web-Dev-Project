@@ -9,6 +9,8 @@ import { ShieldCheck, UploadCloud } from "lucide-react";
 const ROTATIONS = [26, 17, 8, 0, -8, -17, -26];
 const Y_OFFSETS = [-14, -4, 4, 10, 4, -4, -14];
 const FLOAT_DELTA = -6;
+const HOVER_LIFT = -14;
+const MID_INDEX = 3;
 
 const CARD_SPRING = { type: "spring" as const, stiffness: 300, damping: 22 };
 
@@ -20,8 +22,8 @@ export function FloatingCards() {
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
     if (prefersReduced) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    const nx = (e.clientX-rect.left)/rect.width-0.5;
+    const ny = (e.clientY-rect.top)/rect.height-0.5;
     setPointer({ x: nx, y: ny });
   }
 
@@ -32,7 +34,7 @@ export function FloatingCards() {
 
   function cardMotionProps(index: number, delay: number, duration: number) {
     const isActive = activeIndex === index;
-    const parallaxX = prefersReduced ? 0 : pointer.x * (index - 3) * -4;
+    const parallaxX = prefersReduced ? 0 : pointer.x * (index + -MID_INDEX) * -4;
     const parallaxY = prefersReduced ? 0 : pointer.y * 8;
 
     return {
@@ -41,7 +43,7 @@ export function FloatingCards() {
         opacity: 1,
         x: parallaxX,
         y: isActive
-          ? Y_OFFSETS[index] - 14
+          ? Y_OFFSETS[index] + HOVER_LIFT
           : prefersReduced
             ? Y_OFFSETS[index]
             : [
@@ -68,7 +70,7 @@ export function FloatingCards() {
       onMouseLeave: () => setActiveIndex(null),
       style: {
         transformStyle: "preserve-3d" as const,
-        zIndex: isActive ? 30 : 10 - Math.abs(index - 3),
+        zIndex: isActive ? 30 : 10 + -Math.abs(index + -MID_INDEX),
       },
     };
   }
@@ -104,7 +106,7 @@ export function FloatingCards() {
               stroke="#31378F"
               strokeWidth="2.5"
               strokeLinecap="round"
-              initial={prefersReduced ? false : { pathLength: 0 }}
+              initial={{ pathLength: prefersReduced ? 1 : 0 }}
               animate={{ pathLength: 1 }}
               transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
             />
@@ -186,7 +188,7 @@ export function FloatingCards() {
               stroke="#17A058"
               strokeWidth="2.5"
               strokeLinecap="round"
-              initial={prefersReduced ? false : { pathLength: 0 }}
+              initial={{ pathLength: prefersReduced ? 1 : 0 }}
               animate={{ pathLength: 1 }}
               transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}
             />
