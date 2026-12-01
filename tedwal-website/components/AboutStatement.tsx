@@ -15,33 +15,13 @@ function WaveWord({
   index: number;
   className?: string;
 }) {
-  const prefersReduced = useReducedMotion();
-
   return (
-    <motion.span
-      className={`inline-block ${className}`}
-      animate={
-        prefersReduced
-          ? undefined
-          : {
-              y: [-4, 4],
-              opacity: [0.84, 1],
-            }
-      }
-      transition={
-        prefersReduced
-          ? undefined
-          : {
-              duration: 1.6,
-              repeat: Infinity,
-              repeatType: "mirror",
-              ease: "easeInOut",
-              delay: index * 0.09,
-            }
-      }
+    <span
+      className={`wave-word ${className}`}
+      style={{ animationDelay: `${index * 0.08}s` }}
     >
       {children}
-    </motion.span>
+    </span>
   );
 }
 

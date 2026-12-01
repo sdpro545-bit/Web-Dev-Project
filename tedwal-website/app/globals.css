@@ -84,3 +84,18 @@ body {
     linear-gradient(to bottom, rgba(49, 55, 143, 0.06) 1px, transparent 1px);
   background-size: 48px 48px;
 }
+
+@keyframes textWave {
+  0% { transform: translate3d(0, -3.5px, 0); }
+  100% { transform: translate3d(0, 3.5px, 0); }
+}
+
+.wave-word {
+  display: inline-block;
+  will-change: transform;
+  animation: textWave 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-word { animation: none !important; }
+}
