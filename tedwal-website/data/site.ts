@@ -17,11 +17,11 @@ export const SITE: SiteConfig = {
   displayName: "Tedwal Global Resources Ltd",
   address: "Pinnock Estate, Lekki, Lagos",
   phone: "",
-  email: "",
+  email: "info@tedwalglobal.com",
   stats: {
     operatorsCount: "",
     yearsInOperation: "",
-    locationsServed: "",
+    locationsServed: "Worldwide",
     testimonialText: "",
   },
 };

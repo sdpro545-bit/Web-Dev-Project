@@ -28,7 +28,7 @@ export function Footer() {
             </Link>
 
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-indigo-100/80">
-              Dependable oil and gas field services, practical engineering and safety first crews supporting operators across Nigeria.
+              Dependable oil and gas field services, practical engineering and safety first crews supporting operators worldwide.
             </p>
 
             <div className="mt-6 space-y-2.5 text-sm text-indigo-100/90">

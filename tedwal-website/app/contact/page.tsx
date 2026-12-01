@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
+import { Reveal, TextReveal } from "@/components/Reveal";
 import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {

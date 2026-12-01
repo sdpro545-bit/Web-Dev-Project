@@ -4,8 +4,9 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Loader2, Mail } from "lucide-react";
 import { SERVICES } from "@/data/services";
+import { SITE } from "@/data/site";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Please enter your full name."),
@@ -88,6 +89,19 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
       noValidate
       className="space-y-5 rounded-[28px] bg-white p-7 shadow-sm ring-1 ring-indigo-700/10 sm:p-10"
     >
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-indigo-700/10 pb-4">
+        <p className="font-sans text-sm font-medium text-indigo-900">
+          Direct email
+        </p>
+        <a
+          href={`mailto:${SITE.email}`}
+          className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-green-700 hover:underline"
+        >
+          <Mail className="h-4 w-4" />
+          <span>{SITE.email}</span>
+        </a>
+      </div>
+
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input id="website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />

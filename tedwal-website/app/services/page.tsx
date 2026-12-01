@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Approach } from "@/components/Approach";
 import { CtaBand } from "@/components/CtaBand";
+import { Reveal, TextReveal } from "@/components/Reveal";
 import { SERVICES } from "@/data/services";
 
 export const metadata: Metadata = {

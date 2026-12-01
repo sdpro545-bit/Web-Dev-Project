@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CtaBand } from "@/components/CtaBand";
+import { Reveal, TextReveal } from "@/components/Reveal";
 import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -31,7 +32,7 @@ export default function AboutPage() {
                 We invest in our people through training, welfare and a strong safety culture, because good results depend on people who feel prepared and respected.
               </p>
               <p>
-                Our aim is simple: help Nigeria&apos;s energy sector grow with local capability, modern technology and responsible practice.
+                Our aim is simple: help the energy sector grow with local capability, modern technology and responsible practice.
               </p>
             </div>
           </div>

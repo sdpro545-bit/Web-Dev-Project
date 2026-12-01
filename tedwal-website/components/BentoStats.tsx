@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import { BarChart3 } from "lucide-react";
 import { SITE } from "@/data/site";
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 export function BentoStats() {
   const { operatorsCount, yearsInOperation, locationsServed, testimonialText } =
     SITE.stats;
@@ -16,21 +18,22 @@ export function BentoStats() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.45 }}
-          className="relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[24px] bg-indigo-700 p-5 shadow-sm"
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.55, ease: EASE }}
+          whileHover={{ y: -4 }}
+          className="group relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[24px] bg-indigo-700 p-5 shadow-sm transition-shadow hover:shadow-xl"
         >
           <Image
             src="/images/about_lead.jpg"
-            alt="Nigerian operations lead at an oilfield equipment yard"
+            alt="Operations lead at an oilfield equipment yard"
             fill
-            className="object-cover"
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, 33vw"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-indigo-900/75 via-indigo-700/20 to-indigo-700/35" />
 
           <div className="relative z-10 flex items-center justify-end">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-indigo-900 shadow-sm">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-indigo-900 shadow-sm transition-transform duration-300 group-hover:scale-110">
               <BarChart3 className="h-5 w-5" />
             </span>
           </div>
@@ -55,17 +58,24 @@ export function BentoStats() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.6, delay: 0.08 }}
-          className="flex min-h-[340px] flex-col justify-between rounded-[24px] bg-[#F2F4F8] p-7 shadow-sm ring-1 ring-indigo-700/5"
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: EASE }}
+          whileHover={{ y: -4 }}
+          className="flex min-h-[340px] flex-col justify-between rounded-[24px] bg-[#F2F4F8] p-7 shadow-sm ring-1 ring-indigo-700/5 transition-shadow hover:shadow-lg"
         >
           <div>
             <p className="text-sm font-medium text-ink/70">
               Commitment to safe work
             </p>
-            <p className="mt-3 font-display text-4xl font-bold tracking-tight text-indigo-900 sm:text-5xl">
+            <motion.p
+              initial={{ opacity: 0, scale: 0.92 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ type: "spring", stiffness: 220, damping: 18, delay: 0.12 }}
+              className="mt-3 font-display text-4xl font-bold tracking-tight text-indigo-900 sm:text-5xl"
+            >
               Zero compromise
-            </p>
+            </motion.p>
           </div>
 
           <div className="mt-8 border-t border-indigo-700/10 pt-5">
@@ -86,9 +96,10 @@ export function BentoStats() {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.6, delay: 0.16 }}
-            className="flex flex-1 flex-col justify-between rounded-[24px] bg-green-400 p-7 text-indigo-900 shadow-sm"
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.55, delay: 0.14, ease: EASE }}
+            whileHover={{ y: -4 }}
+            className="flex flex-1 flex-col justify-between rounded-[24px] bg-green-400 p-7 text-indigo-900 shadow-sm transition-shadow hover:shadow-lg"
           >
             <p className="text-sm font-medium text-indigo-900/80">
               Years in operation
@@ -99,12 +110,18 @@ export function BentoStats() {
                   {yearsInOperation}
                 </p>
               ) : (
-                <p className="font-display text-3xl font-bold tracking-tight text-indigo-900">
+                <motion.p
+                  initial={{ opacity: 0, x: -12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.5, delay: 0.18, ease: EASE }}
+                  className="font-display text-3xl font-bold tracking-tight text-indigo-900"
+                >
                   Field ready crews
-                </p>
+                </motion.p>
               )}
               <p className="mt-2 text-sm leading-relaxed text-indigo-900/85">
-                Of hands on work in Nigeria&apos;s energy sector.
+                Of hands on work in the energy sector.
               </p>
             </div>
           </motion.div>
@@ -112,16 +129,23 @@ export function BentoStats() {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.6, delay: 0.22 }}
-            className="flex items-center justify-between rounded-[24px] bg-indigo-900 px-7 py-6 text-white shadow-sm dark-grain"
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.55, delay: 0.2, ease: EASE }}
+            whileHover={{ y: -4 }}
+            className="flex items-center justify-between rounded-[24px] bg-indigo-900 px-7 py-6 text-white shadow-sm transition-shadow hover:shadow-xl dark-grain"
           >
             <span className="text-sm font-medium text-indigo-100/80">
               Locations served
             </span>
-            <span className="font-display text-2xl font-bold tracking-tight text-white">
-              {locationsServed ? locationsServed : "Nigerian basins"}
-            </span>
+            <motion.span
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.22 }}
+              className="font-display text-2xl font-bold tracking-tight text-white"
+            >
+              {locationsServed || "Worldwide"}
+            </motion.span>
           </motion.div>
         </div>
       </div>
