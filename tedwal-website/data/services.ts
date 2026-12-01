@@ -29,8 +29,8 @@ export const SERVICES: ServiceItem[] = [
       "Rig operations and crew support planned around your well program, with clear daily reporting and strict safety checks.",
     intro:
       "Our drilling crews coordinate rig floor operations, equipment checks and daily wellsite reporting so operators stay on schedule with zero shortcuts.",
-    image: "/images/hero_engineer.jpg",
-    imageAlt: "Nigerian engineer reviewing drilling rig operations on a tablet at golden hour",
+    image: "/images/service_drilling.jpg",
+    imageAlt: "Land drilling rig at first light with crew working on the rig floor",
     iconName: "Drill",
     included: [
       "Pre spud rig floor readiness and equipment inspection",
@@ -56,8 +56,8 @@ export const SERVICES: ServiceItem[] = [
       "From casing and cementing support to running completions, we prepare wells to hand over ready for production.",
     intro:
       "Tedwal supports casing running, cementing coordination and completion installation with disciplined torque control and pressure testing.",
-    image: "/images/safety_briefing.jpg",
-    imageAlt: "Field crew conducting a well construction safety briefing on location",
+    image: "/images/service_well_construction.jpg",
+    imageAlt: "Crew inspecting threaded steel casing joints and hydraulic tongs on a rig floor",
     iconName: "Layers",
     included: [
       "Casing tallying, thread inspection and running support",
@@ -83,7 +83,7 @@ export const SERVICES: ServiceItem[] = [
       "Cased hole and open hole logging, perforating and evaluation that give your team reliable well data.",
     intro:
       "Our electric wireline units deliver clean formation logs, cement bond evaluation and precision perforating with disciplined surface pressure control.",
-    image: "/images/hero_bg.jpg",
+    image: "/images/service_wireline.jpg",
     imageAlt: "Coastal energy horizon at dusk showing calm sky and distant rig silhouette",
     iconName: "Activity",
     included: [
@@ -110,8 +110,8 @@ export const SERVICES: ServiceItem[] = [
       "Mechanical intervention for gauge runs, plug setting, valve work and retrieval, done with care and speed.",
     intro:
       "Compact slickline units handle routine downhole mechanical work, memory gauge surveys and gas lift valve changeouts with minimal footprint.",
-    image: "/images/about_lead.jpg",
-    imageAlt: "Operations lead at an oilfield equipment yard with rig structures behind",
+    image: "/images/hero_engineer.jpg",
+    imageAlt: "Field technician inspecting slickline intervention tools beside a rig",
     iconName: "Wrench",
     included: [
       "Bottom hole pressure and temperature memory gauge runs",
@@ -137,8 +137,8 @@ export const SERVICES: ServiceItem[] = [
       "Precise directional surveys that keep well paths accurate where other tools lose their reference.",
     intro:
       "Our north seeking gyroscopic survey tools map wellbore trajectory inside cased holes, congested slots and magnetic interference zones.",
-    image: "/images/hero_engineer.jpg",
-    imageAlt: "Engineer reviewing directional survey data on a field tablet",
+    image: "/images/service_gyro.jpg",
+    imageAlt: "Technician calibrating a precision directional survey gyro tool on a workbench",
     iconName: "Compass",
     included: [
       "North seeking gyro surveys in cased and open holes",
@@ -164,8 +164,8 @@ export const SERVICES: ServiceItem[] = [
       "Flexible intervention for cleanouts, stimulation support and live well work with controlled pressure.",
     intro:
       "Continuous coiled tubing spreads enable live well cleanouts, nitrogen kickoff and targeted chemical placement without killing the well.",
-    image: "/images/safety_briefing.jpg",
-    imageAlt: "Field team preparing for well intervention operations during morning briefing",
+    image: "/images/service_coiled_tubing.jpg",
+    imageAlt: "Coiled tubing reel and injector head at a wellsite with crew in position",
     iconName: "CircleDot",
     included: [
       "Wellbore sand, scale and fill cleanout operations",
@@ -191,8 +191,8 @@ export const SERVICES: ServiceItem[] = [
       "Pumping programs for stimulation and cementing, matched to the formation and the job design.",
     intro:
       "High pressure pumping units and blending controls deliver accurate fluid rates, densities and treating pressures across cementing and stimulation jobs.",
-    image: "/images/about_lead.jpg",
-    imageAlt: "Operations specialist at field base prior to pumping mobilization",
+    image: "/images/service_pressure_pumping.jpg",
+    imageAlt: "High pressure pumping units on location at dusk with crew monitoring data van",
     iconName: "Gauge",
     included: [
       "Primary and remedial cementing pumping services",
@@ -218,8 +218,8 @@ export const SERVICES: ServiceItem[] = [
       "Practical solutions that help wells produce steadily and reduce the cost of every barrel.",
     intro:
       "We help operators sustain daily output through surface testing, choke management, flowline maintenance and timely well surveillance.",
-    image: "/images/hero_bg.jpg",
-    imageAlt: "Coastal energy operations skyline at dusk",
+    image: "/images/service_production.jpg",
+    imageAlt: "Technician checking gauges on a tidy production manifold with green painted valves",
     iconName: "TrendingUp",
     included: [
       "Wellhead maintenance, greasing and valve integrity checks",
