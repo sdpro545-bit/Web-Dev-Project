@@ -28,8 +28,8 @@ export function Hero() {
         </div>
 
         <div className="relative z-10 px-5 pb-10 pt-24 text-center sm:px-10 sm:pt-28 lg:pb-12 lg:pt-32">
-          <h1 className="mx-auto max-w-4xl font-display text-[40px] font-semibold leading-[1.06] tracking-[-0.025em] text-white sm:text-[58px] lg:text-[72px]">
-            <span className="block overflow-hidden">
+          <h1 className="mx-auto max-w-4xl font-display text-[40px] font-semibold leading-[1.12] tracking-[-0.025em] text-white sm:text-[58px] lg:text-[72px]">
+            <span className="block overflow-hidden pb-2 -mb-2">
               <motion.span
                 className="block"
                 initial={prefersReduced ? false : { opacity: 0, y: "100%" }}
@@ -39,7 +39,7 @@ export function Hero() {
                 Powering global energy
               </motion.span>
             </span>
-            <span className="block overflow-hidden">
+            <span className="block overflow-hidden pb-2 -mb-2">
               <motion.span
                 className="block font-medium text-indigo-100/90"
                 initial={prefersReduced ? false : { opacity: 0, y: "100%" }}
@@ -51,7 +51,7 @@ export function Hero() {
             </span>
           </h1>
 
-          <div className="mx-auto mt-5 max-w-xl overflow-hidden">
+          <div className="mx-auto mt-5 max-w-xl overflow-hidden pb-1">
             <motion.p
               initial={prefersReduced ? false : { opacity: 0, y: "100%" }}
               animate={{ opacity: 1, y: 0 }}

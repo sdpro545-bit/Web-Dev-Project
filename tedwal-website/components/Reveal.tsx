@@ -43,7 +43,7 @@ export function TextReveal({
   const prefersReduced = useReducedMotion();
 
   return (
-    <div className="overflow-hidden">
+    <div className="overflow-hidden pb-2 -mb-2">
       <motion.div
         initial={prefersReduced ? false : { opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -75,7 +75,7 @@ export function ParagraphReveal({
   return (
     <div className={className}>
       {lines.map((line, index) => (
-        <div key={index} className="overflow-hidden">
+        <div key={index} className="overflow-hidden pb-1.5 -mb-1.5">
           <motion.p
             initial={prefersReduced ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}

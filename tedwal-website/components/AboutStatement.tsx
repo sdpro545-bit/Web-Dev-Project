@@ -22,8 +22,8 @@ export function AboutStatement() {
         </motion.p>
       </div>
 
-      <h2 className="mt-4 font-display text-[30px] font-semibold leading-[1.2] tracking-[-0.02em] text-indigo-900 sm:text-[44px] lg:text-[52px]">
-        <span className="block overflow-hidden">
+      <h2 className="mt-4 font-display text-[30px] font-semibold leading-[1.22] tracking-[-0.02em] text-indigo-900 sm:text-[44px] lg:text-[52px]">
+        <span className="block overflow-hidden pb-2 -mb-2">
           <motion.span
             className="block"
             initial={prefersReduced ? false : { opacity: 0, y: 28 }}
