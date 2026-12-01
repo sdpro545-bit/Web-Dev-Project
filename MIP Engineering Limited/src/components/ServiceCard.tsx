@@ -48,7 +48,7 @@ export default function ServiceCard({
       href={`/services/${service.slug}`}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="group relative rounded-[24px] overflow-hidden bg-white border border-[#1C1B1D]/10 shadow-[var(--shadow-soft)] transition-all duration-300 flex flex-col justify-between"
+      className="group relative rounded-[24px] overflow-hidden bg-white border border-[#1C1B1D]/10 shadow-[var(--shadow-soft)] transition-all duration-300 flex flex-col justify-between active:scale-[0.98]"
     >
       <div
         ref={sheenRef}

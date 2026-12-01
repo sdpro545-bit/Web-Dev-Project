@@ -3,7 +3,7 @@ import Image from "next/image";
 import Header from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CtaBand } from "@/components/CtaBand";
-import { PageReveal, Reveal } from "@/components/Reveal";
+import { PageReveal, Reveal, LineReveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Operations | MIP Engineering Limited",
@@ -52,17 +52,27 @@ export default function OperationsPage() {
         <PageReveal>
         <section className="pb-16 md:pb-24">
           <div className="site-container">
-            <Reveal className="max-w-3xl mb-14">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-3">
-                Field Operations
-              </p>
-              <h1 className="font-display text-4xl md:text-6xl font-medium tracking-tight leading-[1.05]">
-                Prepared in the yard. Proven on location.
-              </h1>
-              <p className="mt-6 text-base md:text-lg text-[#555356] leading-relaxed">
-                Every mobilization begins with workshop inspection, pressure testing, and crew readiness verification in Port Harcourt before equipment travels to onshore or swamp locations.
-              </p>
-            </Reveal>
+            <div className="max-w-3xl mb-14">
+              <Reveal>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-3">
+                  Field Operations
+                </p>
+              </Reveal>
+              <LineReveal
+                lines={["Prepared in the yard.", "Proven on location."]}
+                lineClassName="font-display text-4xl md:text-6xl font-medium tracking-tight leading-[1.05]"
+                delay={0.05}
+              />
+              <LineReveal
+                lines={[
+                  "Every mobilization begins with workshop inspection, pressure testing, and crew readiness verification.",
+                  "Equipment is checked in Port Harcourt before travelling to onshore and offshore locations worldwide.",
+                ]}
+                className="mt-6 space-y-2"
+                lineClassName="text-base md:text-lg text-[#555356] leading-relaxed"
+                delay={0.18}
+              />
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {operationGallery.map((item, idx) => (

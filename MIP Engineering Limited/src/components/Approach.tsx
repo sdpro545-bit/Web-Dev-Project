@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { siteData } from "@/data/site";
-import { Reveal } from "@/components/Reveal";
+import { Reveal, LineReveal } from "@/components/Reveal";
 import { CountUp } from "@/components/CountUp";
 
 export function Approach() {
@@ -27,13 +27,25 @@ export function Approach() {
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-3">
                 How We Work
               </p>
-              <h2 className="font-display text-3xl md:text-5xl font-medium tracking-tight leading-[1.08]">
-                Four disciplined stages on every wellsite program.
-              </h2>
-              <p className="mt-5 text-base text-[#555356] leading-relaxed max-w-md">
-                We align engineering review, equipment preparation, field execution, and post-job reporting so operators get predictable well outcomes.
-              </p>
             </Reveal>
+            <LineReveal
+              lines={[
+                "Four disciplined stages",
+                "on every wellsite program.",
+              ]}
+              lineClassName="font-display text-3xl md:text-5xl font-medium tracking-tight leading-[1.08]"
+              delay={0.05}
+            />
+            <LineReveal
+              lines={[
+                "We align engineering review, equipment preparation,",
+                "field execution, and post-job reporting so operators",
+                "get predictable well outcomes.",
+              ]}
+              className="mt-5 max-w-md space-y-1"
+              lineClassName="text-base text-[#555356] leading-relaxed"
+              delay={0.16}
+            />
           </div>
 
           <div className="lg:col-span-7 relative pl-8 md:pl-12">

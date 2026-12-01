@@ -4,7 +4,7 @@ import { Mail, MapPin } from "lucide-react";
 import Header from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
-import { PageReveal, Reveal } from "@/components/Reveal";
+import { PageReveal, Reveal, LineReveal } from "@/components/Reveal";
 import { siteData } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -21,17 +21,27 @@ export default function ContactPage() {
         <PageReveal>
         <section className="pb-20 md:pb-28">
           <div className="site-container">
-            <Reveal className="max-w-3xl mb-12">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-3">
-                Contact Us
-              </p>
-              <h1 className="font-display text-4xl md:text-6xl font-medium tracking-tight leading-[1.05]">
-                Tell us about your project
-              </h1>
-              <p className="mt-5 text-base md:text-lg text-[#555356] leading-relaxed">
-                Share your service requirements, schedule, and well location. Our engineering desk responds promptly worldwide.
-              </p>
-            </Reveal>
+            <div className="max-w-3xl mb-12">
+              <Reveal>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-3">
+                  Contact Us
+                </p>
+              </Reveal>
+              <LineReveal
+                lines={["Tell us about your project"]}
+                lineClassName="font-display text-4xl md:text-6xl font-medium tracking-tight leading-[1.05]"
+                delay={0.05}
+              />
+              <LineReveal
+                lines={[
+                  "Share your service requirements, schedule, and well location.",
+                  "Our engineering desk responds promptly worldwide.",
+                ]}
+                className="mt-5 space-y-1.5"
+                lineClassName="text-base md:text-lg text-[#555356] leading-relaxed"
+                delay={0.15}
+              />
+            </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <Reveal className="lg:col-span-7 rounded-3xl bg-white border border-[#1c1b1d]/10 p-8 md:p-10">

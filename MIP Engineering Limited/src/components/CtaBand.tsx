@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Reveal } from "@/components/Reveal";
+import { Reveal, LineReveal } from "@/components/Reveal";
 
 export function CtaBand() {
   return (
@@ -11,12 +11,20 @@ export function CtaBand() {
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-3">
               Ready To Mobilize
             </p>
-            <h2 className="font-display text-3xl md:text-5xl font-medium tracking-tight leading-[1.08]">
-              Planning a well program?
-            </h2>
-            <p className="mt-4 text-base text-[#555356] leading-relaxed">
-              Share your well parameters, schedule, and service requirements with our engineering team in Port Harcourt.
-            </p>
+            <LineReveal
+              lines={["Planning a well program?"]}
+              lineClassName="font-display text-3xl md:text-5xl font-medium tracking-tight leading-[1.08]"
+              delay={0.05}
+            />
+            <LineReveal
+              lines={[
+                "Share your well parameters, schedule, and service",
+                "requirements with our engineering team.",
+              ]}
+              className="mt-4 space-y-1"
+              lineClassName="text-base text-[#555356] leading-relaxed"
+              delay={0.14}
+            />
           </div>
 
           <div className="flex flex-wrap items-center gap-4 shrink-0">

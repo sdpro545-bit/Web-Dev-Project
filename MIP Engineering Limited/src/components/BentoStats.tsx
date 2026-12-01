@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { siteData } from "@/data/site";
-import { Reveal } from "@/components/Reveal";
+import { Reveal, LineReveal } from "@/components/Reveal";
 import { CountUp } from "@/components/CountUp";
 
 export function BentoStats() {
@@ -14,14 +14,21 @@ export function BentoStats() {
   return (
     <section className="py-20 md:py-28 bg-[#fbf3e6] text-[#1c1b1d]">
       <div className="site-container">
-        <Reveal className="mb-12 max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-3">
-            Field Readiness
-          </p>
-          <h2 className="font-display text-3xl md:text-5xl font-medium tracking-tight leading-[1.08]">
-            Structured execution across every phase of well delivery.
-          </h2>
-        </Reveal>
+        <div className="mb-12 max-w-2xl">
+          <Reveal>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-3">
+              Field Readiness
+            </p>
+          </Reveal>
+          <LineReveal
+            lines={[
+              "Structured execution across",
+              "every phase of well delivery.",
+            ]}
+            lineClassName="font-display text-3xl md:text-5xl font-medium tracking-tight leading-[1.08]"
+            delay={0.05}
+          />
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
           {/* Card 1: Large Left */}

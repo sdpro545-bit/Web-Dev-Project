@@ -4,7 +4,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CtaBand } from "@/components/CtaBand";
-import { PageReveal, Reveal } from "@/components/Reveal";
+import { PageReveal, Reveal, LineReveal } from "@/components/Reveal";
 import { CountUp } from "@/components/CountUp";
 import { siteData } from "@/data/site";
 
@@ -22,15 +22,29 @@ export default function AboutPage() {
         <section className="pb-16 md:pb-24">
           <div className="site-container">
             <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-3">
-                About MIP Engineering Limited
-              </p>
-              <h1 className="font-display text-4xl md:text-6xl font-medium tracking-tight leading-[1.05]">
-                Built in Port Harcourt to support dependable well operations.
-              </h1>
-              <p className="mt-6 text-base md:text-lg text-[#555356] leading-relaxed">
-                MIP Engineering Limited is an oilfield engineering and well intervention company serving operators worldwide. From our Port Harcourt base, our crews plan, mobilize, and execute drilling, completions, wireline, slickline, gyro survey, coiled tubing, pumping, and production support programs.
-              </p>
+              <Reveal>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5232a] mb-3">
+                  About MIP Engineering Limited
+                </p>
+              </Reveal>
+              <LineReveal
+                lines={[
+                  "Built in Port Harcourt to support",
+                  "dependable well operations.",
+                ]}
+                lineClassName="font-display text-4xl md:text-6xl font-medium tracking-tight leading-[1.05]"
+                delay={0.05}
+              />
+              <LineReveal
+                lines={[
+                  "MIP Engineering Limited is an oilfield engineering and well intervention company serving operators worldwide.",
+                  "From our Port Harcourt base, our crews plan, mobilize, and execute drilling, completions, wireline, slickline, and gyro survey programs.",
+                  "We also deliver coiled tubing, pumping, and production support with verified equipment and daily field reporting.",
+                ]}
+                className="mt-6 space-y-2"
+                lineClassName="text-base md:text-lg text-[#555356] leading-relaxed"
+                delay={0.18}
+              />
             </div>
 
             <div className="mt-12 relative aspect-[16/9] w-full overflow-hidden rounded-3xl border border-[#1c1b1d]/10">

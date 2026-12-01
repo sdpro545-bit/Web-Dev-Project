@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ShieldCheck, ArrowRight } from "lucide-react";
-import { Reveal } from "@/components/Reveal";
+import { Reveal, LineReveal } from "@/components/Reveal";
 
 const pillars = ["Collaboration", "Inclusion", "Transparency"];
 
@@ -20,13 +20,25 @@ export function SafetyBand() {
               <span>Health, Safety &amp; Environment</span>
             </div>
 
-            <h2 className="font-display text-3xl md:text-5xl font-medium tracking-tight leading-[1.08]">
-              Safety is built into every procedure before tools leave the yard.
-            </h2>
+            <LineReveal
+              lines={[
+                "Safety is built into every procedure",
+                "before tools leave the yard.",
+              ]}
+              lineClassName="font-display text-3xl md:text-5xl font-medium tracking-tight leading-[1.08]"
+              delay={0.05}
+            />
 
-            <p className="mt-5 text-base text-white/75 leading-relaxed max-w-xl">
-              Every crew member holds stop-work authority on location. Pre-job briefings, pressure barrier checks, and routine equipment recertification protect people, wells, and surrounding communities.
-            </p>
+            <LineReveal
+              lines={[
+                "Every crew member holds stop-work authority on location.",
+                "Pre-job briefings and pressure barrier checks protect",
+                "people, wells, and surrounding communities.",
+              ]}
+              className="mt-5 max-w-xl space-y-1"
+              lineClassName="text-base text-white/75 leading-relaxed"
+              delay={0.18}
+            />
 
             <div className="mt-7 flex flex-wrap gap-3">
               {pillars.map((pillar) => (

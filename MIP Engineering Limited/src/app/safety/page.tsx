@@ -4,7 +4,7 @@ import { ShieldCheck } from "lucide-react";
 import Header from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CtaBand } from "@/components/CtaBand";
-import { PageReveal, Reveal } from "@/components/Reveal";
+import { PageReveal, Reveal, LineReveal } from "@/components/Reveal";
 import { CountUp } from "@/components/CountUp";
 
 export const metadata: Metadata = {
@@ -49,12 +49,23 @@ export default function SafetyPage() {
                   <ShieldCheck className="h-4 w-4" />
                   <span>HSE Standards</span>
                 </div>
-                <h1 className="font-display text-4xl md:text-6xl font-medium tracking-tight leading-[1.05]">
-                  Zero compromise on people, pressure control, and environment.
-                </h1>
-                <p className="mt-6 text-base md:text-lg text-[#555356] leading-relaxed">
-                  Safety at MIP Engineering Limited is practical and verifiable. We prepare procedures, inspect barriers, and authorize every crew member before work starts.
-                </p>
+                <LineReveal
+                  lines={[
+                    "Zero compromise on people,",
+                    "pressure control, and environment.",
+                  ]}
+                  lineClassName="font-display text-4xl md:text-6xl font-medium tracking-tight leading-[1.05]"
+                  delay={0.05}
+                />
+                <LineReveal
+                  lines={[
+                    "Safety at MIP Engineering Limited is practical and verifiable.",
+                    "We prepare procedures, inspect barriers, and authorize every crew member before work starts.",
+                  ]}
+                  className="mt-6 space-y-2"
+                  lineClassName="text-base md:text-lg text-[#555356] leading-relaxed"
+                  delay={0.18}
+                />
               </div>
 
               <div className="lg:col-span-6">
