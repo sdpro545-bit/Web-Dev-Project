@@ -34,11 +34,6 @@ export const metadata: Metadata = {
   },
   description:
     "Tedwal Global Resources Ltd supports Nigerian oil and gas operators with dependable field services, practical engineering and safety first crews.",
-  icons: {
-    icon: "/brand/tedwal_logo.svg",
-    shortcut: "/brand/tedwal_logo.svg",
-    apple: "/brand/tedwal_logo.svg",
-  },
   openGraph: {
     title: `Home | ${SITE.displayName}`,
     description:
