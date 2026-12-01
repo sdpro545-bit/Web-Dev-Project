@@ -1,9 +1,71 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, BarChart3, Settings } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+function WaveWord({
+  children,
+  index,
+  className = "",
+}: {
+  children: ReactNode;
+  index: number;
+  className?: string;
+}) {
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <motion.span
+      className={`inline-block ${className}`}
+      animate={
+        prefersReduced
+          ? undefined
+          : {
+              y: [-4, 4],
+              opacity: [0.84, 1],
+            }
+      }
+      transition={
+        prefersReduced
+          ? undefined
+          : {
+              duration: 1.6,
+              repeat: Infinity,
+              repeatType: "mirror",
+              ease: "easeInOut",
+              delay: index * 0.09,
+            }
+      }
+    >
+      {children}
+    </motion.span>
+  );
+}
+
+function WaveLine({
+  words,
+  startIndex,
+  className = "",
+}: {
+  words: string[];
+  startIndex: number;
+  className?: string;
+}) {
+  return (
+    <>
+      {words.map((word, i) => (
+        <span key={`${startIndex}-${i}`}>
+          <WaveWord index={startIndex + i} className={className}>
+            {word}
+          </WaveWord>{" "}
+        </span>
+      ))}
+    </>
+  );
+}
 
 export function AboutStatement() {
   const prefersReduced = useReducedMotion();
@@ -22,54 +84,50 @@ export function AboutStatement() {
         </motion.p>
       </div>
 
-      <h2 className="mt-4 font-display text-[30px] font-semibold leading-[1.22] tracking-[-0.02em] text-indigo-900 sm:text-[44px] lg:text-[52px]">
-        <span className="block overflow-hidden pb-2 -mb-2">
-          <motion.span
-            className="block"
-            initial={prefersReduced ? false : { opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.5, delay: 0.05, ease: EASE }}
-          >
-            Tedwal is a global energy services partner
-          </motion.span>
+      <motion.h2
+        initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration: 0.5, ease: EASE }}
+        className="mt-4 font-display text-[30px] font-semibold leading-[1.28] tracking-[-0.02em] text-indigo-900 sm:text-[44px] lg:text-[52px]"
+      >
+        <span className="block py-1">
+          <WaveLine
+            words={["Tedwal", "is", "a", "global", "energy", "services", "partner"]}
+            startIndex={0}
+          />
         </span>
-        <span className="block overflow-hidden">
-          <motion.span
-            className="block"
-            initial={prefersReduced ? false : { opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.5, delay: 0.14, ease: EASE }}
-          >
-            focused on building safer{" "}
+        <span className="block py-1">
+          <WaveLine
+            words={["focused", "on", "building", "safer"]}
+            startIndex={7}
+          />
+          <WaveWord index={11}>
             <span className="inline-flex h-9 w-9 translate-y-1.5 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 align-baseline sm:h-11 sm:w-11">
               <BarChart3 className="h-4 w-4 sm:h-5 sm:w-5" />
-            </span>{" "}
-            and more dependable{" "}
+            </span>
+          </WaveWord>{" "}
+          <WaveLine words={["and", "more", "dependable"]} startIndex={12} />
+          <WaveWord index={15}>
             <span className="inline-flex h-9 w-9 translate-y-1.5 items-center justify-center rounded-full bg-green-100 text-green-700 align-baseline sm:h-11 sm:w-11">
               <Settings className="h-4 w-4 sm:h-5 sm:w-5" />
             </span>
-          </motion.span>
+          </WaveWord>
         </span>
-        <span className="block overflow-hidden">
-          <motion.span
-            className="block"
-            initial={prefersReduced ? false : { opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.5, delay: 0.23, ease: EASE }}
-          >
-            field operations{" "}
+        <span className="block py-1">
+          <WaveLine words={["field", "operations"]} startIndex={16} />
+          <WaveWord index={18}>
             <span className="inline-flex h-9 w-9 translate-y-1.5 items-center justify-center rounded-full bg-indigo-900 text-white align-baseline sm:h-11 sm:w-11">
               <ArrowUpRight className="h-4 w-4 sm:h-5 sm:w-5" />
-            </span>{" "}
-            <span className="text-indigo-700/65">
-              for the operators who rely on us.
             </span>
-          </motion.span>
+          </WaveWord>{" "}
+          <WaveLine
+            words={["for", "the", "operators", "who", "rely", "on", "us."]}
+            startIndex={19}
+            className="text-indigo-700/65"
+          />
         </span>
-      </h2>
+      </motion.h2>
     </section>
   );
 }
