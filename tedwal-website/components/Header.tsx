@@ -135,7 +135,7 @@ export function Header() {
               type="button"
               whileTap={{ scale: 0.92 }}
               onClick={() => setMenuOpen(true)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-indigo-900 shadow-sm ring-1 ring-indigo-700/15 transition-transform lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-indigo-900 shadow-sm ring-1 ring-indigo-700/15 transition-all hover:bg-indigo-50 hover:ring-indigo-700/30 active:bg-indigo-100 lg:hidden"
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
             >

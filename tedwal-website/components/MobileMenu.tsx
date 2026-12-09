@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import { NAV_LINKS } from "@/data/site";
@@ -13,6 +14,8 @@ interface MobileMenuProps {
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function MobileMenu({ open, onClose }: MobileMenuProps) {
+  const pathname = usePathname();
+
   return (
     <AnimatePresence>
       {open ? (
@@ -42,24 +45,40 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
             </motion.button>
           </div>
 
-          <nav className="flex flex-col gap-5" aria-label="Mobile navigation">
-            {NAV_LINKS.map((item, idx) => (
-              <motion.div
-                key={item.href}
-                initial={{ opacity: 0, x: 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 16 }}
-                transition={{ duration: 0.3, delay: 0.06 + idx * 0.04, ease: EASE }}
-              >
-                <Link
-                  href={item.href}
-                  onClick={onClose}
-                  className="inline-block font-display text-3xl font-semibold tracking-tight text-white transition-colors hover:text-green-400"
+          <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
+            {NAV_LINKS.map((item, idx) => {
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
+
+              return (
+                <motion.div
+                  key={item.href}
+                  initial={{ opacity: 0, x: 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 16 }}
+                  transition={{ duration: 0.3, delay: 0.06 + idx * 0.04, ease: EASE }}
                 >
-                  {item.label}
-                </Link>
-              </motion.div>
-            ))}
+                  <Link
+                    href={item.href}
+                    onClick={onClose}
+                    className={`group flex w-full items-center justify-between rounded-2xl px-4 py-3 font-display text-2xl font-semibold tracking-tight transition-all duration-200 active:scale-[0.98] active:bg-white/20 active:text-green-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 ${
+                      isActive
+                        ? "bg-white/15 text-green-400 ring-1 ring-green-400/35"
+                        : "text-white hover:bg-white/10 hover:text-green-400"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <ArrowUpRight
+                      className={`h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                        isActive ? "text-green-400" : "text-white/50 group-hover:text-green-400"
+                      }`}
+                    />
+                  </Link>
+                </motion.div>
+              );
+            })}
           </nav>
 
           <motion.div
