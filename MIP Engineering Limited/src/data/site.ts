@@ -1,10 +1,11 @@
 export const siteData = {
   companyName: "MIP Engineering Limited",
   shortName: "MIP",
+  contactName: "Eghale Igbudu",
   tagline: "Engineering the link between the well and the result",
-  address: "7 Nobel Drive, Port Harcourt, Rivers State, Nigeria",
-  phone: "", // CLIENT FILL
-  email: "info@mipengineeringltd.com",
+  address: "No. 7 Noble Drive, Ada George, Port Harcourt, Rivers State, Nigeria",
+  phone: "+2348037717204",
+  email: "info@mipengltd.com",
   howWeWorkVideoUrl: "", // CLIENT FILL
   howWeWorkVideoDuration: "", // CLIENT FILL
   yearsInOperation: "", // CLIENT FILL

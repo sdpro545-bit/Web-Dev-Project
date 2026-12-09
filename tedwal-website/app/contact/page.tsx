@@ -46,17 +46,27 @@ export default function ContactPage() {
                   <span>{SITE.address}</span>
                 </div>
 
+                {SITE.contactName ? (
+                  <div className="text-sm font-medium text-white">
+                    Contact: {SITE.contactName}
+                  </div>
+                ) : null}
+
                 {SITE.phone ? (
                   <div className="flex items-center gap-3">
                     <Phone className="h-5 w-5 shrink-0 text-green-400" />
-                    <span>{SITE.phone}</span>
+                    <a href={`tel:${SITE.phone}`} className="hover:text-white transition-colors">
+                      {SITE.phone}
+                    </a>
                   </div>
                 ) : null}
 
                 {SITE.email ? (
                   <div className="flex items-center gap-3">
                     <Mail className="h-5 w-5 shrink-0 text-green-400" />
-                    <span>{SITE.email}</span>
+                    <a href={`mailto:${SITE.email}`} className="hover:text-white transition-colors">
+                      {SITE.email}
+                    </a>
                   </div>
                 ) : null}
               </div>

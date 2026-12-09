@@ -130,6 +130,9 @@ export function Footer() {
             <div className="pt-2 text-sm text-white/80 space-y-1">
               <p className="font-medium text-white">Port Harcourt Base</p>
               <p className="text-white/70">{siteData.address}</p>
+              {siteData.contactName && (
+                <p className="text-white/70">Contact: {siteData.contactName}</p>
+              )}
               {siteData.phone && (
                 <p className="text-white/70">{siteData.phone}</p>
               )}

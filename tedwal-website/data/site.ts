@@ -1,6 +1,7 @@
 export interface SiteConfig {
   legalName: string;
   displayName: string;
+  contactName: string;
   address: string;
   phone: string;
   email: string;
@@ -15,9 +16,10 @@ export interface SiteConfig {
 export const SITE: SiteConfig = {
   legalName: "TEDWAL GLOBAL RESOURCES LTD",
   displayName: "Tedwal Global Resources Ltd",
+  contactName: "Sheila Gold",
   address: "Pinnock Estate, Lekki, Lagos",
-  phone: "",
-  email: "info@tedwalglobal.com",
+  phone: "07075281668",
+  email: "info@tedwal.com",
   stats: {
     operatorsCount: "",
     yearsInOperation: "",

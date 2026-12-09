@@ -36,6 +36,11 @@ export function Footer() {
                 <MapPin className="h-4 w-4 shrink-0 text-green-400" />
                 <span>{SITE.address}</span>
               </div>
+              {SITE.contactName ? (
+                <div className="text-sm font-medium text-white">
+                  Contact: {SITE.contactName}
+                </div>
+              ) : null}
               {SITE.phone ? (
                 <div className="flex items-center gap-2.5">
                   <Phone className="h-4 w-4 shrink-0 text-green-400" />

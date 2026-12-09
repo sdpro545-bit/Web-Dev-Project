@@ -77,7 +77,7 @@ export default function RootLayout({
     name: siteData.companyName,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "7 Nobel Drive",
+      streetAddress: "No. 7 Noble Drive, Ada George",
       addressLocality: "Port Harcourt",
       addressRegion: "Rivers State",
       addressCountry: "NG",

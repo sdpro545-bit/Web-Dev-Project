@@ -60,8 +60,18 @@ export default function ContactPage() {
                   <p className="mt-3 text-sm md:text-base text-white/80 leading-relaxed">
                     {siteData.address}
                   </p>
+                  {siteData.contactName && (
+                    <p className="mt-3 text-sm font-medium text-white">
+                      Contact: {siteData.contactName}
+                    </p>
+                  )}
                   {siteData.phone && (
-                    <p className="mt-3 text-sm text-white/80">{siteData.phone}</p>
+                    <a
+                      href={`tel:${siteData.phone}`}
+                      className="mt-2 block text-sm text-white/80 hover:text-[#e5232a] transition-colors"
+                    >
+                      {siteData.phone}
+                    </a>
                   )}
                   {siteData.email && (
                     <a
@@ -91,7 +101,7 @@ export default function ContactPage() {
                       Port Harcourt, Rivers State, Nigeria
                     </p>
                     <a
-                      href="https://maps.google.com/?q=7+Nobel+Drive,+Port+Harcourt,+Rivers+State,+Nigeria"
+                      href="https://maps.google.com/?q=7+Noble+Drive,+Ada+George,+Port+Harcourt,+Rivers+State,+Nigeria"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-3 inline-flex items-center text-sm font-medium text-[#e5232a] hover:underline"
