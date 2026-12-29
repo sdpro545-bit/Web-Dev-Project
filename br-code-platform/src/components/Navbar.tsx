@@ -96,15 +96,6 @@ export function Navbar() {
                   }`}
                 >
                   {item.label}
-                  {active && (
-                    <motion.span
-                      layoutId="nav-active-dot"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className={`absolute bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full ${
-                        overDarkHero ? "bg-blue-300" : "bg-blue-600"
-                      }`}
-                    />
-                  )}
                 </Link>
               );
             })}
