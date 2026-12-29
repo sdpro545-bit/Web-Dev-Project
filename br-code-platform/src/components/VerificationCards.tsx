@@ -16,10 +16,11 @@ const CARDS = [
     cta: "Scan Photo",
     href: "/scan",
     icon: Scan,
-    cardClass: "border border-navy-950/10 bg-white text-navy-950",
-    activeRing:
-      "ring-2 ring-blue-500 shadow-[0_22px_50px_-14px_rgba(22,85,214,0.28)] border-blue-500/50",
-    idleShadow: "shadow-sm",
+    cardClass: "bg-white text-navy-950",
+    idleClass:
+      "shadow-[0_0_0_1px_rgba(6,19,43,0.08),0_4px_14px_-4px_rgba(6,19,43,0.06)]",
+    activeClass:
+      "shadow-[0_0_0_2px_#2F7BFF,0_20px_44px_-14px_rgba(22,85,214,0.28)]",
     sheenClass:
       "bg-[radial-gradient(ellipse_at_top_right,rgba(47,123,255,0.12),transparent_65%)]",
     iconClass: "bg-surface-muted text-navy-950",
@@ -27,7 +28,6 @@ const CARDS = [
     bodyClass: "text-ink-muted",
     btnClass: "bg-navy-950 text-white hover:bg-navy-800",
     capClass: "bg-blue-500 text-white",
-    topBarClass: "from-blue-600 via-blue-400 to-blue-600",
   },
   {
     key: "lookup",
@@ -36,10 +36,11 @@ const CARDS = [
     cta: "Lookup BR ID",
     href: "/search",
     icon: MagnifyingGlass,
-    cardClass: "border border-blue-500/20 bg-blue-50 text-navy-950",
-    activeRing:
-      "ring-2 ring-blue-600 shadow-[0_22px_50px_-14px_rgba(22,85,214,0.34)] border-blue-600/60",
-    idleShadow: "shadow-sm",
+    cardClass: "bg-blue-50 text-navy-950",
+    idleClass:
+      "shadow-[0_0_0_1px_rgba(47,123,255,0.20),0_4px_14px_-4px_rgba(22,85,214,0.08)]",
+    activeClass:
+      "shadow-[0_0_0_2px_#1655D6,0_20px_44px_-14px_rgba(22,85,214,0.34)]",
     sheenClass:
       "bg-[radial-gradient(ellipse_at_top_right,rgba(22,85,214,0.14),transparent_65%)]",
     iconClass: "bg-white text-blue-600",
@@ -47,7 +48,6 @@ const CARDS = [
     bodyClass: "text-ink-muted",
     btnClass: "bg-blue-600 text-white hover:bg-blue-500",
     capClass: "bg-white text-blue-600",
-    topBarClass: "from-blue-600 via-navy-800 to-blue-600",
   },
   {
     key: "card",
@@ -56,10 +56,11 @@ const CARDS = [
     cta: "View Sample BR Card",
     href: "/p/BR-A91X72",
     icon: QrCode,
-    cardClass: "border border-white/10 bg-navy-900 text-white",
-    activeRing:
-      "ring-2 ring-blue-300 shadow-[0_24px_56px_-14px_rgba(47,123,255,0.48)] border-blue-300/60",
-    idleShadow: "shadow-md",
+    cardClass: "bg-navy-900 text-white",
+    idleClass:
+      "shadow-[0_0_0_1px_rgba(255,255,255,0.10),0_10px_24px_-8px_rgba(6,19,43,0.30)]",
+    activeClass:
+      "shadow-[0_0_0_2px_#8FBAFF,0_22px_50px_-14px_rgba(47,123,255,0.48)]",
     sheenClass:
       "bg-[radial-gradient(ellipse_at_top_right,rgba(143,186,255,0.22),transparent_65%)]",
     iconClass: "bg-white/10 text-blue-300",
@@ -67,7 +68,6 @@ const CARDS = [
     bodyClass: "text-blue-50/85",
     btnClass: "bg-white text-navy-950 hover:bg-blue-50",
     capClass: "bg-blue-600 text-white",
-    topBarClass: "from-blue-300 via-blue-500 to-blue-300",
   },
 ];
 
@@ -108,13 +108,13 @@ export function VerificationCards() {
                     ? undefined
                     : {
                         y: isActive ? -6 : 0,
-                        scale: isActive ? 1.015 : 1,
+                        scale: isActive ? 1.012 : 1,
                       }
                 }
                 transition={{ duration: 0.38, ease: EASE }}
-                className={`relative flex h-full min-w-0 flex-col justify-between gap-7 overflow-hidden rounded-[24px] p-6 transition-[box-shadow,border-color] duration-300 sm:gap-8 sm:p-8 ${
+                className={`relative flex h-full min-w-0 flex-col justify-between gap-7 overflow-hidden rounded-[24px] p-6 transition-shadow duration-300 sm:gap-8 sm:p-8 ${
                   card.cardClass
-                } ${isActive ? card.activeRing : card.idleShadow}`}
+                } ${isActive ? card.activeClass : card.idleClass}`}
               >
                 {/* Soft radial display glow when active */}
                 <motion.div
@@ -123,18 +123,6 @@ export function VerificationCards() {
                   animate={{ opacity: isActive ? 1 : 0 }}
                   transition={{ duration: 0.4, ease: EASE }}
                   className={`pointer-events-none absolute inset-0 ${card.sheenClass}`}
-                />
-
-                {/* Top highlight bar sweep when active */}
-                <motion.div
-                  aria-hidden="true"
-                  initial={false}
-                  animate={{
-                    scaleX: isActive ? 1 : 0,
-                    opacity: isActive ? 1 : 0,
-                  }}
-                  transition={{ duration: 0.45, ease: EASE }}
-                  className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left bg-gradient-to-r ${card.topBarClass}`}
                 />
 
                 <div className="relative z-10 min-w-0">
