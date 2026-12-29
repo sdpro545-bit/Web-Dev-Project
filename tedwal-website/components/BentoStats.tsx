@@ -70,7 +70,7 @@ export function BentoStats() {
             <motion.p
               initial={{ opacity: 0, scale: 0.92 }}
               whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: "some" }}
               transition={{ type: "spring", stiffness: 220, damping: 18, delay: 0.12 }}
               className="mt-3 font-display text-4xl font-bold tracking-tight text-indigo-900 sm:text-5xl"
             >
@@ -113,7 +113,7 @@ export function BentoStats() {
                 <motion.p
                   initial={{ opacity: 0, x: -12 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: "some" }}
                   transition={{ duration: 0.5, delay: 0.18, ease: EASE }}
                   className="font-display text-3xl font-bold tracking-tight text-indigo-900"
                 >
@@ -140,7 +140,7 @@ export function BentoStats() {
             <motion.span
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: "some" }}
               transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.22 }}
               className="font-display text-2xl font-bold tracking-tight text-white"
             >
