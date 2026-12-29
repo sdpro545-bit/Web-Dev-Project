@@ -51,13 +51,13 @@ export default async function HomePage() {
             <TextReveal immediate delay={0.05}>
               <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-blue-50 backdrop-blur-sm">
                 <ShieldCheck size={15} weight="regular" className="text-blue-300" />
-                <span>Verified profiles for Nigeria</span>
+                <span>Trusted identity, anywhere</span>
               </div>
             </TextReveal>
 
             <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[62px]">
               <TextReveal immediate delay={0.12}>
-                <span>Proof built</span>
+                <span>Your Portfolio built</span>
               </TextReveal>
               <TextReveal immediate delay={0.22}>
                 <span className="text-blue-300">right into your photo.</span>

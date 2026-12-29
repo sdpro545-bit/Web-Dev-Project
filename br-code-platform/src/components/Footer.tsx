@@ -15,7 +15,7 @@ export function Footer() {
               <span>BR Code</span>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-blue-50/70">
-              Helping people and businesses in Nigeria prove who they are through
+              Helping people and businesses everywhere prove who they are through
               checked profiles, private document reviews, and scannable photos.
             </p>
           </div>

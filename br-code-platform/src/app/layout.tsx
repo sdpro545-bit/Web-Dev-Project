@@ -25,7 +25,7 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BR Code — Verified Profiles for Nigeria",
+  title: "BR Code — Your Portfolio in Every Photo",
   description:
     "Create a verified profile with a unique BR ID hidden in your photo and a downloadable BR Card.",
 };
