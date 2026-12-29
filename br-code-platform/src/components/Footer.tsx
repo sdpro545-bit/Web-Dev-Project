@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ShieldCheck } from "@phosphor-icons/react/dist/ssr";
+import { FooterCopyright } from "@/components/FooterCopyright";
 
 export function Footer() {
   return (
@@ -8,7 +9,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-4">
           <div className="space-y-4 md:col-span-2">
             <div className="flex items-center gap-2.5 font-display text-lg font-bold text-white">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500">
                 <ShieldCheck size={20} weight="regular" />
               </span>
               <span>BR Code</span>
@@ -67,17 +68,12 @@ export function Footer() {
                   My Dashboard
                 </Link>
               </li>
-              <li>
-                <Link href="/admin" className="hover:text-white transition-colors">
-                  Admin Review
-                </Link>
-              </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-blue-50/60 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} BR Code. All rights reserved.</p>
+          <FooterCopyright year={new Date().getFullYear()} />
           <p>Questions? Email verify@brcode.ng</p>
         </div>
       </div>

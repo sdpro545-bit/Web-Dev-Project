@@ -67,13 +67,7 @@ export function Navbar() {
             href="/"
             className="group flex min-h-[44px] items-center gap-2.5 font-display text-lg font-bold tracking-tight"
           >
-            <span
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105 group-active:scale-95 ${
-                overDarkHero || mobileOpen
-                  ? "bg-blue-500 text-white"
-                  : "bg-navy-950 text-white"
-              }`}
-            >
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-500 text-white transition-transform duration-300 group-hover:scale-105 group-active:scale-95">
               <ShieldCheck size={20} weight="regular" />
             </span>
             <span className={overDarkHero || mobileOpen ? "text-white" : "text-navy-950"}>
