@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email Templates Previewer — Afroportico &amp; Meddy Global</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background-color: #F2F5F7;
+      color: #1E293B;
+    }
+    header {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #E3E9ED;
+      padding: 16px 24px;
+    }
+    .bar {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #04374D;
+    }
+    .sub {
+      font-size: 12px;
+      color: #6B7C86;
+      margin-top: 2px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-group {
+      display: inline-flex;
+      border: 1px solid #D5DEE4;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: #F8FAFB;
+    }
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      color: #3D5A68;
+      padding: 8px 13px;
+    }
+    button:hover {
+      background-color: #EDF2F5;
+    }
+    button.active {
+      background-color: #04374D;
+      color: #FFFFFF;
+    }
+    button.action-btn {
+      border: 1px solid #D5DEE4;
+      border-radius: 6px;
+      background-color: #FFFFFF;
+      color: #04374D;
+    }
+    button.primary-btn {
+      border: 1px solid #04374D;
+      border-radius: 6px;
+      background-color: #04374D;
+      color: #FFFFFF;
+    }
+    button.primary-btn:hover {
+      background-color: #064B68;
+    }
+    main {
+      padding: 24px 16px 40px 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .stage {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    iframe {
+      width: 640px;
+      max-width: 100%;
+      height: 1180px;
+      border: 1px solid #DCE4E9;
+      border-radius: 8px;
+      background-color: #F2F5F7;
+      transition: width 0.2s ease;
+    }
+    iframe.mobile {
+      width: 375px;
+      height: 1260px;
+    }
+    pre.plain-view {
+      display: none;
+      width: 640px;
+      max-width: 100%;
+      margin: 0;
+      padding: 24px;
+      background-color: #FFFFFF;
+      border: 1px solid #DCE4E9;
+      border-radius: 8px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #1E293B;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div>
+        <h1>Corporate Email Templates</h1>
+        <div class="sub">Afroportico Integrated Services Limited &amp; Meddy Global Solutions Ltd</div>
+      </div>
+
+      <div class="controls">
+        <div class="btn-group" aria-label="Template tabs">
+          <button class="tab active" onclick="loadTpl('afroportico-welcome.html', this)">Afroportico Welcome</button>
+          <button class="tab" onclick="loadTpl('afroportico-official-message.html', this)">Afroportico Official</button>
+          <button class="tab" onclick="loadTpl('meddyglobal-welcome.html', this)">Meddy Global Welcome</button>
+          <button class="tab" onclick="loadTpl('meddyglobal-official-message.html', this)">Meddy Global Official</button>
+          <button class="tab" onclick="loadTpl('meddyoilandgas-welcome.html', this)">Meddy Oil &amp; Gas Welcome</button>
+          <button class="tab" onclick="loadTpl('meddyoilandgas-official-message.html', this)">Meddy Oil &amp; Gas Official</button>
+        </div>
+
+        <div class="btn-group" aria-label="Viewport width">
+          <button id="btn-desktop" class="active" onclick="setWidth('desktop')">Desktop (600px)</button>
+          <button id="btn-mobile" onclick="setWidth('mobile')">Mobile (375px)</button>
+        </div>
+
+        <button id="btn-plain" class="action-btn" onclick="togglePlain()">View plain-text version</button>
+        <button id="btn-copy" class="primary-btn" onclick="copyHtml()">Copy HTML for Zoho</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage">
+      <iframe id="preview" src="afroportico-welcome.html" title="Email template preview"></iframe>
+      <pre id="plain-view" class="plain-view"></pre>
+    </div>
+  </main>
+
+  <script>
+    var currentFile = 'afroportico-welcome.html';
+    var showingPlain = false;
+
+    function loadTpl(file, btn) {
+      currentFile = file;
+      document.getElementById('preview').src = file;
+      var tabs = document.querySelectorAll('.tab');
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+      btn.classList.add('active');
+      if (showingPlain) updatePlainText();
+    }
+
+    function setWidth(mode) {
+      var frame = document.getElementById('preview');
+      var plain = document.getElementById('plain-view');
+      var bd = document.getElementById('btn-desktop');
+      var bm = document.getElementById('btn-mobile');
+      if (mode === 'mobile') {
+        frame.classList.add('mobile');
+        plain.style.width = '375px';
+        bd.classList.remove('active');
+        bm.classList.add('active');
+      } else {
+        frame.classList.remove('mobile');
+        plain.style.width = '640px';
+        bm.classList.remove('active');
+        bd.classList.add('active');
+      }
+    }
+
+    async function updatePlainText() {
+      var res = await fetch(currentFile);
+      var html = await res.text();
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var text = (doc.body.innerText || doc.body.textContent || '')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+      document.getElementById('plain-view').textContent = text;
+    }
+
+    async function togglePlain() {
+      var frame = document.getElementById('preview');
+      var plain = document.getElementById('plain-view');
+      var btn = document.getElementById('btn-plain');
+      showingPlain = !showingPlain;
+      if (showingPlain) {
+        await updatePlainText();
+        frame.style.display = 'none';
+        plain.style.display = 'block';
+        btn.classList.add('active');
+        btn.textContent = 'View HTML version';
+      } else {
+        plain.style.display = 'none';
+        frame.style.display = 'block';
+        btn.classList.remove('active');
+        btn.textContent = 'View plain-text version';
+      }
+    }
+
+    async function copyHtml() {
+      var res = await fetch(currentFile);
+      var html = await res.text();
+      await navigator.clipboard.writeText(html);
+      var btn = document.getElementById('btn-copy');
+      var orig = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    }
+  </script>
+</body>
+</html>
