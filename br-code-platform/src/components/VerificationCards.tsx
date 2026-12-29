@@ -86,7 +86,7 @@ export function VerificationCards() {
 
   return (
     <div className="mt-12" onMouseLeave={() => setPaused(false)}>
-      <div className="grid gap-5 sm:gap-6 md:grid-cols-3">
+      <div className="grid gap-5 sm:gap-6 lg:grid-cols-3">
         {CARDS.map((card, idx) => {
           const Icon = card.icon;
           const isActive = activeIdx === idx;
@@ -112,7 +112,7 @@ export function VerificationCards() {
                       }
                 }
                 transition={{ duration: 0.38, ease: EASE }}
-                className={`relative flex h-full min-w-0 flex-col justify-between gap-7 overflow-hidden rounded-[24px] p-6 transition-shadow duration-300 sm:gap-8 sm:p-8 ${
+                className={`relative flex h-full min-w-0 flex-col justify-between gap-7 overflow-hidden rounded-[24px] p-6 transition-shadow duration-300 sm:gap-8 lg:p-8 ${
                   card.cardClass
                 } ${isActive ? card.activeClass : card.idleClass}`}
               >
