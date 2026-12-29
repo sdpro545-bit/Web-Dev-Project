@@ -32,15 +32,15 @@ export default function Header() {
           {/* Left Full Brand Name + Official MIP SVG */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 group focus:outline-none shrink-0"
+            className="flex items-center gap-2.5 group focus:outline-none min-w-0"
             aria-label="MIP Engineering Limited Home"
           >
             <img
               src="/brand/mip_logo.svg"
               alt="MIP Engineering Limited emblem"
-              className="h-[34px] lg:h-[40px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-[34px] lg:h-[40px] w-auto flex-shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
             />
-            <span className="font-sans font-semibold text-sm sm:text-base lg:text-[17px] tracking-tight text-[#1C1B1D] leading-tight">
+            <span className="font-sans font-semibold text-sm sm:text-base lg:text-[17px] tracking-tight text-[#1C1B1D] leading-tight truncate">
               MIP Engineering Limited
             </span>
           </Link>

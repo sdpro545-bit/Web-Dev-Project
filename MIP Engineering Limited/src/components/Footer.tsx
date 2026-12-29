@@ -137,7 +137,7 @@ export function Footer() {
                 <p className="text-white/70">{siteData.phone}</p>
               )}
               {siteData.email && (
-                <p className="text-white/70">{siteData.email}</p>
+                <p className="text-white/70 break-all">{siteData.email}</p>
               )}
             </div>
           </div>

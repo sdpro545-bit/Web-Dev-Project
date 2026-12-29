@@ -48,9 +48,9 @@ export function Footer() {
                 </div>
               ) : null}
               {SITE.email ? (
-                <div className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 shrink-0 text-green-400" />
-                  <span>{SITE.email}</span>
+                <div className="flex items-start gap-2.5 min-w-0">
+                  <Mail className="h-4 w-4 shrink-0 text-green-400 mt-0.5" />
+                  <span className="break-all min-w-0">{SITE.email}</span>
                 </div>
               ) : null}
             </div>

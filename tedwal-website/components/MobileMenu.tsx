@@ -38,7 +38,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
               type="button"
               whileTap={{ scale: 0.9, rotate: 90 }}
               onClick={onClose}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
               aria-label="Close navigation menu"
             >
               <X className="h-5 w-5" />

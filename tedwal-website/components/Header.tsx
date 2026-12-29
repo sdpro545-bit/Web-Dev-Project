@@ -53,7 +53,7 @@ export function Header() {
         >
           <Link
             href="/"
-            className="flex shrink-0 items-center gap-2.5 rounded-full py-1 pr-2 transition-opacity hover:opacity-90"
+            className="flex min-w-0 items-center gap-2.5 rounded-full py-1 pr-2 transition-opacity hover:opacity-90"
             aria-label={SITE.displayName}
           >
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-indigo-700/10 lg:h-10 lg:w-10">
@@ -67,7 +67,7 @@ export function Header() {
               />
             </span>
             <span
-              className={`font-display text-sm font-semibold tracking-tight transition-colors sm:text-base ${
+              className={`truncate font-display text-sm font-semibold tracking-tight transition-colors sm:text-base ${
                 useLightNav ? "text-white" : "text-indigo-900"
               }`}
             >
@@ -135,7 +135,7 @@ export function Header() {
               type="button"
               whileTap={{ scale: 0.92 }}
               onClick={() => setMenuOpen(true)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-indigo-900 shadow-sm ring-1 ring-indigo-700/15 transition-all hover:bg-indigo-50 hover:ring-indigo-700/30 active:bg-indigo-100 lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-indigo-900 shadow-sm ring-1 ring-indigo-700/15 transition-all hover:bg-indigo-50 hover:ring-indigo-700/30 active:bg-indigo-100 lg:hidden"
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
             >
