@@ -1,0 +1,303 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 1080px;
+  height: 1350px;
+  overflow: hidden;
+  background: #d7f9e6;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage {
+  position: relative;
+  width: 1080px;
+  height: 1350px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #e9fff2 0%, #c6f5db 48%, #9be3bc 100%);
+}
+
+/* Subtle dot-grid texture matching the flyer */
+.dot-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(11, 77, 46, 0.08) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+/* Hero artwork container (below the subcopy so baked-in subcopy is never doubled) */
+.hero-layer {
+  position: absolute;
+  left: 0;
+  top: 495px;
+  width: 1080px;
+  height: 740px;
+  overflow: hidden;
+  transform-origin: 50% 65%;
+  will-change: transform, opacity;
+}
+
+.hero-img {
+  position: absolute;
+  left: 0;
+  top: -495px;
+  width: 1080px;
+  height: 1350px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Soft top feather so hero blends seamlessly into the animated mint header */
+.hero-feather-top {
+  position: absolute;
+  left: 0;
+  top: 485px;
+  width: 1080px;
+  height: 105px;
+  background: linear-gradient(to bottom, #d6fae6 0%, rgba(214, 250, 230, 0.78) 45%, rgba(214, 250, 230, 0) 100%);
+  pointer-events: none;
+}
+
+/* Golden aura ring around the Panda */
+.golden-aura {
+  position: absolute;
+  left: 50%;
+  top: 840px;
+  width: 760px;
+  height: 300px;
+  margin-left: -380px;
+  margin-top: -150px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(251, 191, 36, 0.28) 0%, rgba(245, 158, 11, 0.08) 55%, transparent 75%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.golden-arc {
+  position: absolute;
+  left: 50%;
+  top: 865px;
+  width: 680px;
+  height: 210px;
+  margin-left: -340px;
+  margin-top: -105px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-bottom-color: rgba(253, 224, 71, 0.85);
+  border-right-color: rgba(251, 191, 36, 0.55);
+  filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.75));
+  pointer-events: none;
+}
+
+/* Top bar */
+.topbar {
+  position: absolute;
+  top: 46px;
+  left: 72px;
+  right: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 20;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #0b4d2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(11, 77, 46, 0.2);
+}
+
+.brand-name {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0e3022;
+  letter-spacing: -0.02em;
+}
+
+.brand-url {
+  font-size: 26px;
+  font-weight: 600;
+  color: #0e3022;
+  opacity: 0.9;
+}
+
+/* Headline block */
+.headline-wrap {
+  position: absolute;
+  top: 158px;
+  left: 60px;
+  right: 60px;
+  text-align: center;
+  z-index: 20;
+}
+
+.h1-top {
+  font-size: 102px;
+  font-weight: 800;
+  line-height: 1.02;
+  color: #0e3022;
+  letter-spacing: -0.03em;
+}
+
+.h1-december {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 122px;
+  line-height: 0.96;
+  color: #059649;
+  letter-spacing: -0.02em;
+  display: inline-block;
+  position: relative;
+}
+
+.subcopy {
+  margin: 22px auto 0;
+  max-width: 780px;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.38;
+  color: #184230;
+}
+
+/* Floating glassmorphic callout pills */
+.float-pill {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 18px;
+  box-shadow: 0 16px 36px rgba(11, 77, 46, 0.14);
+  color: #0e3022;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.pill-congrats {
+  top: 560px;
+  right: 84px;
+  padding: 14px 24px;
+  font-size: 22px;
+  font-weight: 700;
+  transform: rotate(-16deg);
+}
+
+.pill-bonus {
+  top: 1070px;
+  left: 72px;
+  padding: 14px 24px;
+  font-size: 22px;
+  font-weight: 700;
+  transform: rotate(-22deg);
+}
+
+.pill-alert {
+  top: 805px;
+  right: 54px;
+  width: 370px;
+  padding: 18px 22px;
+  border-radius: 22px;
+  transform: rotate(-10deg);
+}
+
+.pill-alert-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 17px;
+  font-weight: 700;
+  color: #059649;
+  margin-bottom: 6px;
+}
+
+.pill-alert-body {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.32;
+  color: #0e3022;
+}
+
+/* Glowing coin pulse rings */
+.coin-pulse {
+  position: absolute;
+  border-radius: 50%;
+  border: 2.5px solid rgba(251, 191, 36, 0.7);
+  box-shadow: 0 0 22px rgba(251, 191, 36, 0.45);
+  pointer-events: none;
+  z-index: 18;
+}
+
+/* Sparkle / snow particles */
+.sparkle-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.sparkle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+/* Footer bar */
+.footer-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 126px;
+  background: #0b4d2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  z-index: 35;
+  box-shadow: 0 -10px 30px rgba(11, 77, 46, 0.18);
+}
+
+.cta-pill {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: #07331e;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.cta-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #07331e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+}

@@ -5,8 +5,8 @@ out/
 dist/
 build/
 
-# Excluded per user request
-dpanda-december-film/
+# OpenFilm render cache
+dpanda-december-film/.openfilm/cache/
 
 # Large archives (>100MB GitHub limit)
 *.zip
