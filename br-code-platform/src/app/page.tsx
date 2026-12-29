@@ -4,14 +4,12 @@ import {
   CheckCircle,
   ClipboardText,
   FileText,
-  MagnifyingGlass,
-  QrCode,
-  Scan,
   ShieldCheck,
   UserCircle,
 } from "@phosphor-icons/react/dist/ssr";
 import { HeroScanDemo } from "@/components/HeroScanDemo";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { VerificationCards } from "@/components/VerificationCards";
 import {
   CardReveal,
   CountUp,
@@ -120,7 +118,7 @@ export default async function HomePage() {
       </section>
 
       {/* 2. THREE WAYS TO VERIFY */}
-      <section className="mx-auto max-w-[1360px] px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+      <section className="mx-auto max-w-[1360px] overflow-x-clip px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <TextReveal>
@@ -142,92 +140,7 @@ export default async function HomePage() {
           </SectionReveal>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          <CardReveal delay={0.05}>
-            <article className="flex h-full flex-col justify-between gap-8 rounded-[24px] border border-navy-950/10 bg-white p-8 shadow-sm transition-shadow hover:shadow-md">
-              <div>
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-muted text-navy-950">
-                  <Scan size={26} weight="regular" />
-                </span>
-                <h3 className="mt-6 font-display text-2xl font-bold text-navy-950">
-                  Scan a Photo
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                  Upload a portrait, drop it in, paste it, or snap a picture with
-                  your phone to see who it belongs to.
-                </p>
-              </div>
-              <div>
-                <Link
-                  href="/scan"
-                  className="group inline-flex min-h-[46px] items-center gap-3 whitespace-nowrap rounded-full bg-navy-950 pl-5 pr-1.5 text-sm font-semibold text-white hover:bg-navy-800"
-                >
-                  <span>Scan Photo</span>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-500 text-white transition-transform duration-300 group-hover:translate-x-0.5">
-                    <ArrowRight size={15} weight="regular" />
-                  </span>
-                </Link>
-              </div>
-            </article>
-          </CardReveal>
-
-          <CardReveal delay={0.14}>
-            <article className="flex h-full flex-col justify-between gap-8 rounded-[24px] border border-blue-500/20 bg-blue-50 p-8 shadow-sm transition-shadow hover:shadow-md">
-              <div>
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-blue-600">
-                  <MagnifyingGlass size={26} weight="regular" />
-                </span>
-                <h3 className="mt-6 font-display text-2xl font-bold text-navy-950">
-                  Lookup BR ID
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                  Search by a person&apos;s name, business name, or their{" "}
-                  <span className="font-mono text-navy-950">BR-XXXXXX</span> code
-                  to open their profile directly.
-                </p>
-              </div>
-              <div>
-                <Link
-                  href="/search"
-                  className="group inline-flex min-h-[46px] items-center gap-3 whitespace-nowrap rounded-full bg-blue-600 pl-5 pr-1.5 text-sm font-semibold text-white hover:bg-blue-500"
-                >
-                  <span>Lookup BR ID</span>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-blue-600 transition-transform duration-300 group-hover:translate-x-0.5">
-                    <ArrowRight size={15} weight="regular" />
-                  </span>
-                </Link>
-              </div>
-            </article>
-          </CardReveal>
-
-          <CardReveal delay={0.23}>
-            <article className="flex h-full flex-col justify-between gap-8 rounded-[24px] bg-navy-900 p-8 text-white shadow-md transition-shadow hover:shadow-lg">
-              <div>
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-blue-300">
-                  <QrCode size={26} weight="regular" />
-                </span>
-                <h3 className="mt-6 font-display text-2xl font-bold text-white">
-                  Scan BR Card
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-blue-50/85">
-                  Every member gets a clean BR Card with a scannable code that
-                  works on phones, flyers, and printed ID badges.
-                </p>
-              </div>
-              <div>
-                <Link
-                  href="/p/BR-A91X72"
-                  className="group inline-flex min-h-[46px] items-center gap-3 whitespace-nowrap rounded-full bg-white pl-5 pr-1.5 text-sm font-semibold text-navy-950 hover:bg-blue-50"
-                >
-                  <span>View Sample BR Card</span>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white transition-transform duration-300 group-hover:translate-x-0.5">
-                    <ArrowRight size={15} weight="regular" />
-                  </span>
-                </Link>
-              </div>
-            </article>
-          </CardReveal>
-        </div>
+        <VerificationCards />
       </section>
 
       {/* 3. HOW IT WORKS */}
